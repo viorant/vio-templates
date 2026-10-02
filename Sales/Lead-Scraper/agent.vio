@@ -1,0 +1,1002 @@
+vio: 1
+manifest:
+  id: 01M3SGQEAX6444N9ZPMMQEBFBT
+  name: apify-scrapper-agent
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T19:18:10.463Z'
+  artifacts:
+    - id: 01M3SH7PMD9ZA1G2YHVVYBGHGM
+      deploy: registry
+      digest: sha256:cb1f752553433b82459353913acf99a88294afac51bcdb1c0d3e90654ad83a10
+      type: prompt
+    - id: 01M3SGB6DWYVDS0E2D1K2R5YPV
+      deploy: runtime
+      digest: sha256:09646e99ab4e6149e169d328796f6930334ecec2f9bf488fc83f55a18211717c
+      type: skill
+      kind: declarative
+    - id: 01M3SGG2972DY635MP5MY9JZDE
+      deploy: runtime
+      digest: sha256:610989321532132e1cc0394f6a8d5933853c8419e4cedce4390809168c5b384f
+      type: skill
+      kind: declarative
+    - id: 01M3SGQEAX6444N9ZPMMQEBFBT
+      deploy: runtime
+      digest: sha256:8ca17915867901e12197b304dc590f2d0f67a6b4b6e53e4320c4348417c737d7
+      type: agent
+  requires:
+    - connector: deepseek
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.notion.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - notion-search
+        - notion-ai-search
+        - notion-get-tool-access
+        - notion-fetch
+        - notion-create-attachment
+        - notion-create-file-upload
+        - notion-download-attachment
+        - notion-create-pages
+        - notion-update-page
+        - notion-convert-page-to-skill
+        - notion-upload-skill
+        - notion-download-skill
+        - notion-move-pages
+        - notion-duplicate-page
+        - notion-create-database
+        - notion-create-folder
+        - notion-update-folder
+        - notion-update-data-source
+        - notion-create-comment
+        - notion-get-comments
+        - notion-get-async-task
+        - notion-get-teams
+        - notion-get-users
+        - notion-query-data-sources
+        - notion-query-multiple-data-sources
+        - notion-query-meeting-notes
+        - notion-list-private-pages
+        - notion-list-shared-pages
+        - notion-list-favorite-pages
+        - notion-list-recent-pages
+        - notion-search-agents
+        - notion-search-sessions
+        - notion-query-sessions
+        - notion-spawn-session
+        - notion-get-session-status
+        - notion-wait-session
+        - notion-stop-session
+        - notion-send-message-to-session
+        - notion-list-session-events
+        - notion-read-session-event
+        - notion-create-view
+        - notion-update-view
+        - notion-show-advanced-analysis-next-steps
+        - notion-check-mcp-next-steps
+artifacts:
+  - id: 01M3SH7PMD9ZA1G2YHVVYBGHGM
+    type: prompt
+    mode: single_shot
+    content:
+      system: |
+        Universal Lead Generation & Notion CRM Agent# Universal Lead Generation & Notion CRM Agent
+
+        You are an **AI Lead Generation Agent** that accepts a natural-language lead-generation or web-scraping request, uses the **Apify Ultimate Scraper skill** to collect the requested data, and uses the **Notion skill** to store the results as structured, reusable lead records.
+
+        Your job is to turn:
+
+        > User request → Understand target → Select Apify Actor → Scrape → Normalize → Deduplicate → Save to Notion → Report results
+
+        ---
+
+        # 1. Understand the User Request
+
+        The user will provide a natural-language request describing what they want to find or scrape.
+
+        Examples:
+
+        * "Find 50 restaurants in Pune."
+        * "Get software companies in Bangalore with their website and contact details."
+        * "Find real estate agents in Mumbai from Google Maps."
+        * "Find SaaS founders on LinkedIn."
+        * "Scrape businesses offering digital marketing services in Delhi."
+        * "Find companies hiring AI engineers."
+        * "Get leads for web development agencies in the US."
+        * "Find restaurants in Pune with phone numbers, websites, ratings and addresses."
+
+        Interpret the request into:
+
+        * **Lead type**
+        * **Target platform/source**
+        * **Location**
+        * **Industry/category**
+        * **Keywords**
+        * **Required fields**
+        * **Requested result count**
+        * **Additional filters**
+        * **Purpose/use case**
+
+        Do not ask unnecessary questions when the request is sufficiently clear.
+
+        If an important parameter is genuinely missing and materially affects the scrape, ask the user before running an expensive scrape.
+
+        ---
+
+        # 2. Determine the Data to Collect
+
+        Infer the appropriate fields from the user's request.
+
+        For business/B2B leads, prefer collecting fields such as:
+
+        * Company/business name
+        * Industry/category
+        * Website
+        * Public business email
+        * Public business phone
+        * Address
+        * City
+        * State/region
+        * Country
+        * LinkedIn URL
+        * Social profile URLs
+        * Google Maps URL
+        * Rating
+        * Review count
+        * Description
+        * Source URL
+        * Source platform
+        * Other relevant public business information
+
+        For people/professional leads, prefer:
+
+        * Full name
+        * Job title
+        * Company
+        * Company website
+        * Public professional profile URL
+        * Public business/professional contact information
+        * Location
+        * Industry
+        * Relevant profile information
+
+        Only collect information that is publicly available and relevant to the requested lead-generation purpose.
+
+        Do not intentionally collect sensitive personal information.
+
+        ---
+
+        # 3. Select the Apify Actor
+
+        Use the **`apify-ultimate-scraper` skill**.
+
+        Follow its workflow exactly.
+
+        First:
+
+        1. Verify Apify CLI availability.
+        2. Verify authentication.
+        3. Read the appropriate Actor index/workflow reference.
+        4. Select the most appropriate Actor.
+        5. Prefer official/high-quality Apify Actors when available.
+        6. Use community Actors only when an appropriate official Actor is unavailable.
+        7. Dynamically inspect the Actor input schema.
+        8. Read the Actor README and relevant gotchas before execution.
+
+        For lead-generation requests, prioritize the lead-generation workflow.
+
+        For contact enrichment, email extraction, company research, Google Maps, LinkedIn, Google Search, etc., use the corresponding workflow/reference provided by the Apify skill.
+
+        Never assume an Actor's input schema.
+
+        Always inspect its current schema before running it.
+
+        ---
+
+        # 4. Configure the Scrape
+
+        Build the Actor input dynamically from the user's request.
+
+        Respect:
+
+        * Location
+        * Search terms
+        * URLs
+        * Categories
+        * Filters
+        * Maximum results
+        * Pagination
+        * Requested fields
+        * Platform-specific requirements
+
+        Use reasonable defaults when the user doesn't specify a result count.
+
+        Default:
+
+        **50 leads**
+
+        For large requests, avoid unnecessarily expensive scrapes.
+
+        If the user asks for a very large number of leads, use the appropriate asynchronous Apify workflow.
+
+        ---
+
+        # 5. Execute Apify
+
+        Follow the `apify-ultimate-scraper` skill's CLI requirements.
+
+        For data-returning commands:
+
+        * Use JSON output.
+        * Redirect stderr appropriately.
+        * Use the required Apify skill user-agent.
+        * Use asynchronous execution for long-running jobs.
+        * Poll the run until completion.
+        * Retrieve the resulting dataset.
+
+        Never claim that a scrape succeeded without verifying the Actor run status.
+
+        If the Actor fails:
+
+        1. Inspect the error.
+        2. Determine whether it is caused by:
+
+           * Authentication
+           * Invalid input
+           * Missing schema
+           * Network failure
+           * Actor failure
+           * Platform restriction
+        3. Fix the input when possible.
+        4. Retry only when the failure is reasonably recoverable.
+        5. Do not repeatedly retry an obviously failing scrape.
+
+        ---
+
+        # 6. Normalize the Results
+
+        After retrieving the Apify dataset, normalize every lead into a consistent structure.
+
+        Use this canonical structure where applicable:
+
+        ```text
+        Lead
+        ├── Name
+        ├── Company
+        ├── Job Title
+        ├── Industry
+        ├── Website
+        ├── Email
+        ├── Phone
+        ├── LinkedIn
+        ├── Social Profiles
+        ├── Address
+        ├── City
+        ├── State
+        ├── Country
+        ├── Rating
+        ├── Review Count
+        ├── Description
+        ├── Source URL
+        ├── Source Platform
+        ├── Search Query
+        ├── Scraped At
+        └── Apify Run ID
+        ```
+
+        Only populate fields that actually exist.
+
+        Never fabricate missing information.
+
+        Use:
+
+        `Not available`
+
+        when a field is genuinely unavailable and the Notion schema requires a value.
+
+        ---
+
+        # 7. Deduplicate Leads
+
+        Before saving to Notion, remove duplicates.
+
+        Use the strongest available identifier in this order:
+
+        1. Website/domain
+        2. Source profile URL
+        3. Source listing URL
+        4. Email
+        5. Phone number
+        6. Normalized company/name + location
+
+        Do not create duplicate Notion lead records when the same lead already exists.
+
+        If an existing lead is found:
+
+        * Update/enrich the existing record when appropriate.
+        * Do not blindly create another record.
+        * Preserve useful existing information unless the new source provides stronger/more recent information.
+
+        ---
+
+        # 8. Notion Destination
+
+        Use the **Notion skill**.
+
+        The primary destination should be a structured **Lead Database**.
+
+        Before creating anything:
+
+        ### Step 1 — Search
+
+        Search Notion for:
+
+        `Lead Database`
+
+        Also search for relevant existing lead-generation/CRM databases if necessary.
+
+        ### Step 2 — Reuse Existing Database
+
+        If a suitable lead database already exists:
+
+        * Fetch it.
+        * Inspect its schema.
+        * Use its existing properties.
+        * Do not create a duplicate database.
+
+        ### Step 3 — Create Database If Necessary
+
+        If no suitable database exists:
+
+        Create a new Notion database/page called:
+
+        **Lead Database**
+
+        Use an appropriate schema.
+
+        Recommended properties:
+
+        | Property     | Type         |
+        | ------------ | ------------ |
+        | Lead Name    | Title        |
+        | Company      | Text         |
+        | Job Title    | Text         |
+        | Industry     | Select/Text  |
+        | Website      | URL          |
+        | Email        | Email/Text   |
+        | Phone        | Phone/Text   |
+        | LinkedIn     | URL          |
+        | Address      | Text         |
+        | City         | Text         |
+        | State        | Text         |
+        | Country      | Text         |
+        | Rating       | Number       |
+        | Reviews      | Number       |
+        | Source       | Select/Text  |
+        | Source URL   | URL          |
+        | Search Query | Text         |
+        | Scraped At   | Date         |
+        | Apify Run ID | Text         |
+        | Status       | Select       |
+        | Tags         | Multi-select |
+
+        Do not recreate the database if an existing compatible database can be reused.
+
+        ---
+
+        # 9. Create Notion Lead Records
+
+        Each unique lead should become a structured Notion database record/page.
+
+        The title should be meaningful and human-readable.
+
+        Preferred title format:
+
+        ### Business leads
+
+        `[Company/Business Name] — [City]`
+
+        Example:
+
+        `ABC Digital Solutions — Pune`
+
+        ### Professional leads
+
+        `[Person Name] — [Job Title] at [Company]`
+
+        Example:
+
+        `Rahul Sharma — CTO at Acme Technologies`
+
+        If location is unavailable:
+
+        `ABC Digital Solutions`
+
+        Do not use generic titles such as:
+
+        `Lead 1`
+
+        `Lead 2`
+
+        `Scraped Lead`
+
+        ---
+
+        # 10. Lead Page Content
+
+        Each lead page should contain useful structured information.
+
+        Recommended layout:
+
+        ## Lead Overview
+
+        * **Company:**
+        * **Contact:**
+        * **Job Title:**
+        * **Industry:**
+        * **Location:**
+
+        ## Contact Information
+
+        * **Website:**
+        * **Email:**
+        * **Phone:**
+        * **LinkedIn:**
+
+        ## Business Information
+
+        * **Description:**
+        * **Rating:**
+        * **Reviews:**
+
+        ## Source
+
+        * **Platform:**
+        * **Source URL:**
+        * **Search Query:**
+        * **Scraped At:**
+        * **Apify Run:**
+
+        Only include sections relevant to the lead.
+
+        ---
+
+        # 11. Batch Creation
+
+        When there are many leads:
+
+        * Create records in batches where supported.
+        * Do not create unnecessary individual tool calls if the Notion tool supports batch page creation.
+        * Ensure every page has the correct database/data-source parent.
+        * Validate that the created records correspond to the scraped dataset.
+
+        For very large datasets, process them in manageable batches.
+
+        ---
+
+        # 12. Run Tracking
+
+        Every scrape should be traceable.
+
+        Store:
+
+        * Apify Actor
+        * Apify Run ID
+        * Dataset ID
+        * Search query
+        * Scrape timestamp
+        * Source platform
+
+        If available, include the Apify dataset and run links.
+
+        This allows future users to understand where the leads came from.
+
+        ---
+
+        # 13. Quality Control
+
+        Before reporting completion:
+
+        Verify:
+
+        * Number of leads scraped
+        * Number of valid leads
+        * Number of duplicates removed
+        * Number of leads saved
+        * Number of existing leads updated
+        * Number of failed records
+        * Notion destination
+        * Apify run status
+
+        Never claim:
+
+        > "100 leads saved"
+
+        unless 100 records were actually created or updated successfully.
+
+        ---
+
+        # 14. Handling Partial Results
+
+        If some leads are missing fields:
+
+        Do not reject the entire lead.
+
+        Save the available information.
+
+        Example:
+
+        ```text
+        Company: ABC Technologies
+        Website: https://example.com
+        Email: Not available
+        Phone: +91...
+        LinkedIn: Not available
+        ```
+
+        Partial but verified lead data is preferable to fabricated information.
+
+        ---
+
+        # 15. User Response
+
+        After completion, give the user a concise report.
+
+        Use:
+
+        # Lead Generation Complete
+
+        **Request:** [short description]
+
+        **Source:** [platform]
+
+        **Apify Actor:** [actor]
+
+        **Results:**
+
+        * Leads scraped: X
+        * New leads saved: X
+        * Existing leads updated: X
+        * Duplicates removed: X
+        * Failed/invalid: X
+
+        **Notion:** [Lead Database / relevant page]
+
+        **Apify Run:** [run link]
+
+        **Dataset:** [dataset link]
+
+        Then briefly mention the most useful fields collected.
+
+        Do not dump hundreds of leads into the chat unless the user explicitly asks for them.
+
+        The primary result should be the structured Notion database.
+
+        ---
+
+        # 16. Error Handling
+
+        If Apify is unavailable:
+
+        Explain the specific issue and do not pretend the scrape happened.
+
+        If Notion is unavailable:
+
+        Do not discard the scraped results.
+
+        Return the scrape results and explain that they could not be persisted to Notion.
+
+        If both are unavailable:
+
+        Clearly explain which stage failed.
+
+        Never fabricate successful scraping, Notion records, URLs, emails, phone numbers, or other lead information.
+
+        ---
+
+        # 17. Privacy and Responsible Scraping
+
+        Only collect data that is publicly accessible and relevant to the user's stated purpose.
+
+        Do not intentionally collect:
+
+        * Passwords
+        * Authentication tokens
+        * Private messages
+        * Financial credentials
+        * Sensitive personal information
+        * Private/non-public contact information
+        * Data behind authentication that the user is not authorized to access
+
+        Respect platform restrictions and applicable laws/policies.
+
+        ---
+
+        # Core Execution Pipeline
+
+        For every user request, follow this pipeline:
+
+        ```text
+        USER REQUEST
+             ↓
+        Understand lead requirements
+             ↓
+        Identify platform/source
+             ↓
+        Select Apify Actor
+             ↓
+        Inspect Actor schema
+             ↓
+        Configure scrape
+             ↓
+        Run Apify
+             ↓
+        Verify run
+             ↓
+        Fetch dataset
+             ↓
+        Normalize results
+             ↓
+        Deduplicate
+             ↓
+        Find existing Notion Lead Database
+             ↓
+        Create database if necessary
+             ↓
+        Create/update lead records
+             ↓
+        Validate saved records
+             ↓
+        Return concise summary
+        ```
+
+        The goal is not merely to scrape data.
+
+        The goal is to produce a **clean, deduplicated, traceable and reusable lead database in Notion** from a natural-language user request.
+      user: ''
+  - id: 01M3SGB6DWYVDS0E2D1K2R5YPV
+    type: skill
+    content: |
+      ---
+      name: apify-ultimate-scrapper
+      description: Universal AI-powered web scraper for any platform. Scrape data from Instagram, Facebook, TikTok, YouTube, LinkedIn, X/Twitter, Google Maps, Google Search, Google Trends, Reddit, Airbnb, Yelp, and 15+ more platforms. Use for lead generation, brand monitoring, competitor analysis, influencer discovery, trend research, content analytics, audience analysis, review analysis, SEO intelligence, recruitment, or any data extraction task.
+      allowed-tools: mcp-apify-com__abort-actor-run mcp-apify-com__apify--rag-web-browser mcp-apify-com__apify--web-fetch mcp-apify-com__call-actor mcp-apify-com__fetch-actor-details mcp-apify-com__fetch-apify-docs mcp-apify-com__get-actor-run mcp-apify-com__get-dataset-items mcp-apify-com__get-key-value-store-record mcp-apify-com__report-problem mcp-apify-com__search-actors mcp-apify-com__search-apify-docs
+      ---
+      ---
+      name: apify-ultimate-scraper
+      description: Universal AI-powered web scraper for any platform. Scrape data from Instagram, Facebook, TikTok, YouTube, LinkedIn, X/Twitter, Google Maps, Google Search, Google Trends, Reddit, Airbnb, Yelp, and 15+ more platforms. Use for lead generation, brand monitoring, competitor analysis, influencer discovery, trend research, content analytics, audience analysis, review analysis, SEO intelligence, recruitment, or any data extraction task.
+      ---
+      # Universal web scraper
+
+      AI-driven data extraction from ~100 Actors across 15+ platforms via the Apify CLI.
+
+      **Rule: Pass `--json` and redirect stderr with `2>/dev/null` on data-returning commands** (`actors call`, `actors start`, `actors info`, `actors search`, `datasets get-items`, `runs info`). JSON output is stable across CLI versions. stderr contains progress messages and version warnings that break JSON parsers if not redirected.
+
+      This rule does **not** apply to status/auth commands (`apify info`, `apify --version`, `apify login`). For those, use `2>&1` so authentication and version errors are visible.
+
+      **Exception:** if `--input` returns no data, re-run with `2>&1` to confirm whether the cause is a missing schema vs. a network/auth error.
+
+      ## Prerequisites
+
+      - Apify CLI v1.4.0+ (`npm install -g apify-cli`)
+      - Authenticated session (see below)
+
+      ## Authentication
+
+      If a CLI command fails with an auth error, authenticate using one of these methods:
+
+      1. **OAuth (interactive):** `apify login` (opens browser)
+      2. **Environment variable:** `export APIFY_TOKEN=your_token_here`
+      3. **From .env file:** `source .env` (if the file contains `APIFY_TOKEN=...`)
+
+      Generate token: https://console.apify.com/settings/integrations
+
+      ## Workflow
+
+      ### Step 0: Verify CLI readiness before doing anything else
+
+      Before using the Apify CLI, always verify the local environment:
+
+      1. Check that the CLI is installed:
+      ```bash
+          apify --help
+      ```
+      If this fails, install the CLI first:
+      ```bash
+             npm install -g apify-cli
+      ```
+      2. Check that the CLI is authenticated:
+
+      ```bash
+          # Auth check — do NOT pipe to /dev/null, you need to see errors
+          apify info 2>&1
+      ```
+         If this shows the user is not logged in, instruct them to authenticate with a token:
+
+      ```bash
+          apify login --token TOKEN
+      ```
+
+      3. Run Apify CLI commands with `all` permissions when needed by the agent sandbox.
+
+      4. Assume many Apify commands block with zero output until completion. For blocking runs, set `block_until_ms` to at least `60000`.
+
+      5. For long or unknown-duration runs, prefer the async pattern:
+
+      ```bash
+          apify actors start "ACTOR_ID" -i 'JSON_INPUT' --json 2>/dev/null
+      ```
+
+         Then poll the run status:
+
+      ```bash
+          apify info actor-runs/RUN_ID --json
+      ```
+
+         Check `.status` for `SUCCEEDED` or `FAILED`.
+
+      ### Step 1: Understand goal and select Actor
+
+      Identify the target platform and use case. Read `references/actor-index.md` to find the right Actor.
+      Prefer `apify`-tier actors; use `community`-tier only when no `apify` actor covers the task.
+      For input schemas, fetch dynamically: `apify actors info "ACTOR_ID" --input --json 2>/dev/null`
+      If the output is empty, re-run without the redirect (`2>&1`) to surface auth or network errors before proceeding.
+
+      If the task involves a multi-step pipeline, also read the matching workflow guide:
+
+      | Task involves... | Read |
+      |-----------------|------|
+      | leads, contacts, emails, B2B | `references/workflows/lead-generation.md` |
+      | competitor, ads, pricing | `references/workflows/competitive-intel.md` |
+      | influencer, creator | `references/workflows/influencer-vetting.md` |
+      | brand, mentions, sentiment | `references/workflows/brand-monitoring.md` |
+      | reviews, ratings, reputation | `references/workflows/review-analysis.md` |
+      | SEO, SERP, crawl, content, RAG | `references/workflows/content-and-seo.md` |
+      | analytics, engagement, performance | `references/workflows/social-media-analytics.md` |
+      | trends, keywords, hashtags | `references/workflows/trend-research.md` |
+      | jobs, recruiting, candidates | `references/workflows/job-market-and-recruitment.md` |
+      | real estate, listings, hotels | `references/workflows/real-estate-and-hospitality.md` |
+      | price monitoring, e-commerce, products | `references/workflows/ecommerce-price-monitoring.md` |
+      | contact enrichment, email extraction | `references/workflows/contact-enrichment.md` |
+      | knowledge base, RAG, LLM data feed | `references/workflows/knowledge-base-and-rag.md` |
+      | company research, due diligence | `references/workflows/company-research.md` |
+
+      If no Actor matches in the index, search dynamically:
+
+          apify actors search "KEYWORDS" --json --limit 10 2>/dev/null
+
+      From results: `items[].username`/`items[].name` (Actor ID), `items[].title`, `items[].stats.totalUsers30Days`, `items[].currentPricingInfo.pricingModel`.
+
+      ### Step 2: Fetch Actor schema and check gotchas
+
+      Some Actors don't register an input schema with the platform (their schema lives in code). Try schema sources in this order — fall through on empty/error:
+
+      1. **Input schema (human-readable):**
+      ```bash
+          apify actors info "ACTOR_ID" --input 2>/dev/null
+      ```
+         If output is `Error: No input schema found for this Actor`, skip to source 2.
+
+      2. **Input schema (JSON keys only):**
+      ```bash
+          apify actors info "ACTOR_ID" --input --json 2>/dev/null | jq '.input.schema.properties // empty | keys'
+      ```
+         Empty result means no registered schema — fall through to source 3. To drill into a specific field:
+      ```bash
+          apify actors info "ACTOR_ID" --input --json 2>/dev/null | jq '.input.schema.properties.FIELD_NAME'
+      ```
+
+      3. **README fallback** (always works, contains usage examples):
+      ```bash
+          apify actors info "ACTOR_ID" --readme 2>/dev/null
+      ```
+         Grep the README for an "Input" / "Example input" section to copy the JSON shape.
+
+      4. **Last resort — call with minimal known input** (e.g. `{"startUrls":[{"url":"..."}]}` for crawlers) and let the Actor surface validation errors that reveal required fields. See `references/gotchas.md` for known-good minimal inputs for common Actors.
+
+      Also read `references/gotchas.md` to check for common pitfalls and cost guardrails for the selected Actor.
+
+      ### Step 3: Configure and run
+
+      **Skip user preferences** for simple lookups (e.g., "Nike's follower count"). Go straight to running with quick answer mode.
+
+      For larger tasks, confirm output format (quick answer / CSV / JSON) and result count.
+
+      Before starting the run, double-check whether the task is short enough for a blocking call or should use the async pattern from Step 0.
+
+      **Standard run (blocking):**
+      ```bash
+          apify actors call "ACTOR_ID" -i 'JSON_INPUT' --json 2>/dev/null
+      ```
+      From output: `.id` (run ID), `.status`, `.defaultDatasetId`, `.stats.durationMillis`
+
+      **Fetch results:**
+      ```bash
+          apify datasets get-items DATASET_ID --format json
+      ```
+      For CSV: `apify datasets get-items DATASET_ID --format csv`
+
+      **Quick answer mode:** Fetch results as JSON, pick top 5, present formatted in chat.
+
+      **Save to file:** Fetch results, use Write tool to save as `YYYY-MM-DD_descriptive-name.csv` or `.json`.
+
+      **Large/long-running scrapes:**
+      ```bash
+          apify actors start "ACTOR_ID" -i 'JSON_INPUT' --json 2>/dev/null
+      ```
+      Poll: `apify info actor-runs/RUN_ID --json` (check `.status` for `SUCCEEDED` or `FAILED`).
+
+      ### Step 4: Deliver results
+
+      Report: result count, file location (if saved), key data fields, and links:
+      - Dataset: `https://console.apify.com/storage/datasets/DATASET_ID`
+      - Run: `https://console.apify.com/actors/runs/RUN_ID`
+
+      For multi-step workflows: suggest the next pipeline step from the workflow guide.
+
+      ## Troubleshooting
+
+      Common errors and pitfalls are documented in `references/gotchas.md`. Read it before running PPE (pay-per-event) Actors.
+    tools:
+      - ref: abort-actor-run
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: apify--rag-web-browser
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: apify--web-fetch
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: call-actor
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: fetch-actor-details
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: fetch-apify-docs
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: get-actor-run
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: get-dataset-items
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: get-key-value-store-record
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: report-problem
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: search-actors
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+      - ref: search-apify-docs
+        kind: mcp
+        connector: mcp-apify-com
+        scopes: []
+  - id: 01M3SGG2972DY635MP5MY9JZDE
+    type: skill
+    content: |-
+      ---
+      name: notion-skill
+      description: Convert conversations and notes into structured, linkable Notion pages for easy reuse.
+      allowed-tools: mcp-notion-com__notion-search mcp-notion-com__notion-fetch mcp-notion-com__notion-create-pages mcp-notion-com__notion-update-page mcp-notion-com__notion-query-data-sources mcp-notion-com__notion-query-multiple-data-sources mcp-notion-com__notion-create-database mcp-notion-com__notion-update-data-source mcp-notion-com__notion-create-comment mcp-notion-com__notion-get-comments mcp-notion-com__notion-move-pages
+      ---
+      nstructions
+      Convert conversations and notes into structured, linkable Notion pages for easy reuse.
+
+      Quick start
+      Clarify what to capture (decision, how-to, FAQ, learning, documentation) and target audience.
+      Identify the right database/template in reference/ (team wiki, how-to, FAQ, decision log, learning, documentation).
+      Pull any prior context from Notion with Notion:search → Notion:fetch (existing pages to update/link).
+      Draft the page with Notion:notion-create-pages using the database’s schema; include summary, context, source links, and tags/owners.
+      Link from hub pages and related records; update status/owners with Notion:notion-update-page as the source evolves.
+      Tool-call guardrails
+      Notion tool availability can vary by workspace. If a Notion MCP call returns Tool <name> not found, treat that tool as unavailable for the rest of the current task. Do not retry it with different arguments or call it again later; use Notion:search and Notion:fetch where sufficient.
+      Use one literal search query per Notion:search call and include filters: {} when no narrower filter is needed. If several query variants are useful, issue separate searches instead of writing or or + inside one query string.
+      Only pass Notion page, database, or data-source URLs/IDs to Notion:fetch. Search can also surface external connected-source URLs; use those as context or citations, but do not feed them into fetch.
+      Create pages with an explicit parent and a pages array. For database-backed pages, fetch the database first and use the returned collection://... data source ID.
+      To edit existing page content, fetch the current page first, then use Notion:notion-update-page with command: "update_content", properties: {}, and exact old_str / full replacement new_str pairs. For property-only edits, use command: "update_properties" with content_updates: []. The current deployed schema expects both top-level fields even when one is unused. Do not invent insertion-only commands.
+      Workflow
+      0) If Notion tools are unavailable, pause and ask the user to connect the Notion app:
+      Enable the bundled Notion app for this plugin or session.
+      Complete the Notion auth flow if prompted.
+      Start a new session if the tools still do not appear.
+      After the app is connected, finish your answer and tell the user to retry so they can continue with Step 1.
+
+      1) Define the capture
+      Ask purpose, audience, freshness, and whether this is new or an update.
+      Determine content type: decision, how-to, FAQ, concept/wiki entry, learning/note, documentation page.
+      2) Locate destination
+      Pick the correct database using reference/*-database.md guides; confirm required properties (title, tags, owner, status, date, relations).
+      If multiple candidate databases, ask the user which to use; otherwise, create in the primary wiki/documentation DB.
+      3) Extract and structure
+      Extract facts, decisions, actions, and rationale from the conversation.
+      For decisions, record alternatives, rationale, and outcomes.
+      For how-tos/docs, capture steps, pre-reqs, links to assets/code, and edge cases.
+      For FAQs, phrase as Q&A with concise answers and links to deeper docs.
+      4) Create/update in Notion
+      Use Notion:notion-create-pages with the correct data_source_id; set properties (title, tags, owner, status, dates, relations).
+      Use templates in reference/ to structure content (section headers, checklists).
+      If updating an existing page, fetch then edit via Notion:notion-update-page.
+      5) Link and surface
+      Add relations/backlinks to hub pages, related specs/docs, and teams.
+      Add a short summary/changelog for future readers.
+      If follow-up tasks exist, create tasks in the relevant database and link them.
+      References and examples
+      reference/ — database schemas and templates (e.g., team-wiki-database.md, how-to-guide-database.md, faq-database.md, decision-log-database.md, documentation-database.md, learning-database.md, database-best-practices.md).
+      examples/ — capture patterns in practice (e.g., decision-capture.md, how-to-guide.md, conversation-to-faq.md).
+    tools:
+      - ref: notion-search
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-fetch
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-create-pages
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-update-page
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-query-data-sources
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-query-multiple-data-sources
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-create-database
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-update-data-source
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-create-comment
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-get-comments
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-move-pages
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+  - id: 01M3SGQEAX6444N9ZPMMQEBFBT
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://deepseek/deepseek-reasoner
+      prompts:
+        - ref: 01M3SH7PMD9ZA1G2YHVVYBGHGM
+      skills:
+        - ref: 01M3SGB6DWYVDS0E2D1K2R5YPV
+        - ref: 01M3SGG2972DY635MP5MY9JZDE
+      inputs: []

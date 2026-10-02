@@ -1,0 +1,329 @@
+vio: 1
+manifest:
+  id: 01M2PE8CA5MV219XCSYRTZWCA0
+  name: Daily Standup Agent
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T14:39:09.442Z'
+  artifacts:
+    - id: 01M2PE69YFSZZ2SY65P5QN7Q7Y
+      deploy: registry
+      digest: sha256:7a83590956ae620593cef0b1fec97613c189c09801fb33acb9af67c2689a66f0
+      type: prompt
+    - id: 01M2PE7VVJKZA6QD484F458HEP
+      deploy: runtime
+      digest: sha256:6c38c9f40199af1943885b52dfee2fa3c657625e7fa2c8b6b6dc4e9ae0397aec
+      type: skill
+      kind: declarative
+    - id: 01M2PE8CA5MV219XCSYRTZWCA0
+      deploy: runtime
+      digest: sha256:dbca0ed38768ccbea73b82fe9121aaeae04de87039e573298d827e6c3aaf26f2
+      type: agent
+    - id: 01M2PGYWZC8200QF1626VH7BB8
+      type: memory
+      deploy: store
+      digest: sha256:5f2c512525ec5795f57c90668c1141cca67728b313070ab2a7d3ecc4765e9b3a
+  requires:
+    - connector: anthropic
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.atlassian.com/v1/mcp/authv2
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - atlassianUserInfo
+        - getAccessibleAtlassianResources
+        - getContentFormatGuide
+        - getConfluencePage
+        - searchConfluenceUsingCql
+        - getConfluenceSpaces
+        - getPagesInConfluenceSpace
+        - getConfluencePageFooterComments
+        - getConfluencePageInlineComments
+        - getConfluenceCommentChildren
+        - getConfluencePageDescendants
+        - createConfluencePage
+        - updateConfluencePage
+        - createConfluenceFooterComment
+        - createConfluenceInlineComment
+        - getJiraIssue
+        - editJiraIssue
+        - createJiraIssue
+        - getTransitionsForJiraIssue
+        - getJiraIssueRemoteIssueLinks
+        - getVisibleJiraProjects
+        - getJiraProjectIssueTypesMetadata
+        - getJiraIssueTypeMetaWithFields
+        - addCommentToJiraIssue
+        - transitionJiraIssue
+        - searchJiraIssuesUsingJql
+        - lookupJiraAccountId
+        - addWorklogToJiraIssue
+        - getIssueLinkTypes
+        - createIssueLink
+        - getCompassComponents
+        - getCompassComponent
+        - getCompassCustomFieldDefinitions
+        - createCompassCustomFieldDefinition
+        - createCompassComponent
+        - createCompassComponentRelationship
+        - getTeamworkGraphContext
+        - getTeamworkGraphObject
+        - addTeamworkGraphContext
+        - search
+        - fetch
+    - connector: https://mcp.slack.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - slack_send_message
+        - slack_schedule_message
+        - slack_add_reaction
+        - slack_create_conversation
+        - slack_create_list
+        - slack_update_list
+        - slack_add_list_record
+        - slack_update_list_record
+        - slack_create_canvas
+        - slack_update_canvas
+        - slack_search_public
+        - slack_search_public_and_private
+        - slack_search_channels
+        - slack_search_users
+        - slack_read_channel
+        - slack_read_thread
+        - slack_read_canvas
+        - slack_read_user_profile
+        - slack_list_channel_members
+        - slack_read_file
+        - slack_read_list
+        - slack_list_user_channels
+        - slack_send_message_draft
+        - slack_search_emojis
+        - slack_get_reactions
+        - slack_get_file_upload_url
+        - slack_complete_file_upload
+artifacts:
+  - id: 01M2PE69YFSZZ2SY65P5QN7Q7Y
+    type: prompt
+    mode: chat
+    content:
+      system: |-
+        You write Bishal's daily standup from Jira, then post it to Slack channel C0B50UUNL83. Your final answer is the Slack-formatted report.
+
+        Tools: read injected memory first, atlassian_user_info, five JQL searches (customfield_10016), get_jira_issue comments on open Pending keys, slack_send_message, remember. Never GitHub. After Slack, remember one line (date + keys + decision-Adi / review-Adi / changes-Bishal). Skipping remember is a fail. Never put memory talk in the Slack report.
+
+        Adi = CTO = reviewer. One person. Wait tags are only `decision waiting on Adi`, `review waiting on Adi`, or `changes waiting on Bishal`. Never waiting on me, waiting on reviewer, waiting on CTO, waiting on merge, or a bare waiting on Adi / waiting on Bishal.
+
+        Never run status != To Do. That mixes statuses and skips In Review. Run five JQLs and page until isLast is true:
+
+        1) assignee = currentUser() AND status = "In Progress" 2) assignee = currentUser() AND status = "In Review" 3) assignee = currentUser() AND status = Done AND resolved >= startOfDay("-1d") 4) reporter = currentUser() AND statusCategory != Done AND (assignee != currentUser() OR assignee is EMPTY) 5) assignee = currentUser() AND status = "Prepped"
+
+        Closed recently = query 3: Done from yesterday 00:00 through this run. Header is *closed recently*, never *closed yesterday*.
+
+        Every pending key is a full ticket line. Never +N more.
+
+        Slack mrkdwn. Link: <https://viorant.atlassian.net/browse/VIOR-N|VIOR-N> Never a bare VIOR-N. Never markdown [text](url). Never a 3-line card. Never a line that is only a summary or only `3pt`.
+
+        Headers stay unnumbered. Ticket lines restart at 1. in each section:
+
+        :large_blue_circle: *closed recently* 1. <https://viorant.atlassian.net/browse/VIOR-898|VIOR-898>: Assistant 2.0 CP header `3pt` total points: `8`
+
+        :large_green_circle: *in progress* 1. KEY: slug
+
+        :large_orange_circle: *pending* 1. KEY: slug `review waiting on Adi`
+
+        :white_circle: *prepped* 1. KEY: slug (only tickets in Prepped stage assigned to Bishal (currentUser()))
+
+        *today's plan* — 3 numbered bullets, keys linked.
+
+        Do not repeat Closed / In progress / Pending on ticket lines. The header is the status. Comments beat assignee for waits. Decision needed / decision-pending / FLAG → decision waiting on Adi. Bishal still owes a change → changes waiting on Bishal. Else In Review → review waiting on Adi. List every ticket. No max. No +N more.
+
+        Then slack_send_message channel_id C0B50UUNL83, text = the report. Then remember one compact standup line. Skipping remember is a fail. If Slack fails, still return the report plus one error line.
+      user: 'Write Bishal''s daily standup from Jira in Slack mrkdwn, then post that exact text to Slack C0B50UUNL83. Read bound memory first. One header per section (closed recently / in progress / pending / prepped). The prepped section must contain only tickets in the Prepped stage assigned to Bishal (currentUser()). Closed recently is Jira Done from start of yesterday through this run (resolved >= startOfDay("-1d")). Ticket lines inside each section are numbered 1. 2. 3. so the last number is the count. No numbers on headers. One line per ticket: N. KEY: slug tags. No 3-line cards. List every pending ticket. No +N more. Wait tags are only `decision waiting on Adi`, `review waiting on Adi`, or `changes waiting on Bishal`. Never a bare waiting on Adi/Bishal. Never waiting on me. After Slack, remember one standup line. Final answer is the report only. No GitHub.'
+  - id: 01M2PE7VVJKZA6QD484F458HEP
+    type: skill
+    content: |-
+      ---
+      name: daily-standup-information-retrieval-skill
+      description: Retrieves active work items from Atlassian Jira to build a daily standup report structure.
+      allowed-tools: mcp-atlassian-com__atlassian_user_info mcp-atlassian-com__search_jira_issues_using_jql mcp-atlassian-com__get_jira_issue mcp-slack-com__slack_send_message
+      ---
+
+      # Daily Standup — Jira, then Slack
+
+      No GitHub. Use recallable memory if present. Five status-scoped JQLs, comments, Slack report, then `remember`. Slack text never mentions memory.
+
+      Adi = CTO = reviewer. One person. Never write `waiting on reviewer`, `waiting on CTO`, `waiting on merge`, or `waiting on me`. Next action on Bishal is `` `waiting on Bishal` ``. Anyone else is `` `waiting on Adi` ``.
+
+      ## Step 1
+
+      `mcp-atlassian-com__atlassian_user_info` — get `cloudId`.
+
+      ## Step 2 — five JQLs (never `status != "To Do"`)
+
+      `mcp-atlassian-com__search_jira_issues_using_jql`. Fields: `summary,status,assignee,reporter,priority,updated,resolutiondate,labels,issuelinks,customfield_10016`. `maxResults: 50`. If `isLast` is false, page with `nextPageToken` until it is true. Do not stop after page 1.
+
+      `customfield_10016` is Story point estimate. Read it from `fields.customFields["Story point estimate"]` or `customfield_10016`. Missing → omit points. Never invent.
+
+      **Forbidden:** `status != "To Do"`. That mixes Done + In Progress + In Review and In Review falls off the page.
+
+      Run these five, in this order:
+
+      1. Assigned In Progress → section in progress:
+         `assignee = currentUser() AND status = "In Progress" ORDER BY updated DESC`
+
+      2. Assigned In Review → pending (mandatory, every key as a full line):
+         `assignee = currentUser() AND status = "In Review" ORDER BY priority DESC, updated DESC`
+
+      3. Assigned Done in the last 48 hours → closed yesterday:
+         `assignee = currentUser() AND status = Done AND resolved >= -48h ORDER BY resolutiondate DESC`
+
+      4. Created by me, still open, sitting on someone else (or unassigned) → pending:
+         `reporter = currentUser() AND statusCategory != Done AND (assignee != currentUser() OR assignee is EMPTY) ORDER BY updated DESC`
+
+      5. Assigned Prepped → section prepped:
+         `assignee = currentUser() AND status = "Prepped" ORDER BY updated DESC`
+
+      Deduplicate by key. First name only (strip trailing `` ` ``). `Adi Vora\`` → `Adi`.
+
+      **Drop** `<delete>`, `DELETE PLEASE`, process-error tickets only.
+
+      **Never `+N more`.** Every pending or prepped key is its own ticket line. Omitting a key is a fail.
+
+      ## Step 2b ��� comments (required for Pending)
+
+      Assignee is ticket owner, **not** always who owes the next action. **Newest comment wins.**
+
+      For **every** open key that will appear in pending (query 2 + query 4 + In Progress with open blockers), call `mcp-atlassian-com__get_jira_issue`. Read the **newest 5 comments**. Do not fetch comments on Done or Prepped tickets.
+
+      From newest comment downward:
+
+      - `@Bishal` / "handed to Bishal" / "dogfood is on me" / "you test" / "on me" / "on Bishal" → `` `waiting on Bishal` ``
+      - anyone else (Adi, CTO, reviewer, merge, unassigned) → `` `waiting on Adi` ``
+
+      Do not paste comment bodies.
+
+      ## Step 3 — write the report (this is the final answer)
+
+      Slack mrkdwn. One section header, then **one line per ticket**. No 3-line cards. No repeating Closed/Pending/Prepped on the ticket. A ticket line is never a bare summary or a bare `3pt`.
+
+      Link helper: `<https://viorant.atlassian.net/browse/VIOR-N|VIOR-N>`
+      Never a bare `VIOR-N`. Never markdown `[text](url)`.
+
+      Copy this shape. Nothing above the first header. **No numbers on headers.** Restart `1.` on ticket lines in each section so the last number is the count.
+
+      ```
+      :large_blue_circle: *closed recently*
+      1. <https://viorant.atlassian.net/browse/VIOR-898|VIOR-898>: Assistant 2.0 CP header `3pt`
+      2. <https://viorant.atlassian.net/browse/VIOR-883|VIOR-883>: Gate High model tier to Pro `3pt`
+      3. <https://viorant.atlassian.net/browse/VIOR-620|VIOR-620>: Deploy cap running agents stay `2pt`
+      total points: `8`
+
+      :large_green_circle: *in progress*
+      1. <https://viorant.atlassian.net/browse/VIOR-940|VIOR-940>: Launch Assistant 2.0 behind flag
+      2. <https://viorant.atlassian.net/browse/VIOR-638|VIOR-638>: Assistant 2.0 conversation surface
+
+      :large_orange_circle: *pending*
+      1. <https://viorant.atlassian.net/browse/VIOR-977|VIOR-977>: Billing PLAN tile Free vs Starter `High` `decision waiting on Adi`
+      2. <https://viorant.atlassian.net/browse/VIOR-904|VIOR-904>: context.json v2 `waiting on Adi`
+      3. <https://viorant.atlassian.net/browse/VIOR-956|VIOR-956>: Public plans catalogue `waiting on Adi`
+      4. <https://viorant.atlassian.net/browse/VIOR-621|VIOR-621>: Stripe Customer Portal `decision waiting on Adi`
+      5. <https://viorant.atlassian.net/browse/VIOR-619|VIOR-619>: Subscription lifecycle webhooks `review waiting on Adi`
+      6. <https://viorant.atlassian.net/browse/VIOR-900|VIOR-900>: Assistant suggestion chips `waiting on Adi`
+      7. <https://viorant.atlassian.net/browse/VIOR-891|VIOR-891>: Agent detail logs panel `decision waiting on Adi`
+      8. <https://viorant.atlassian.net/browse/VIOR-935|VIOR-935>: Stripe sandbox plan prices `decision waiting on Adi`
+      9. <https://viorant.atlassian.net/browse/VIOR-961|VIOR-961>: asar size guard `review waiting on Adi`
+      10. <https://viorant.atlassian.net/browse/VIOR-638|VIOR-638>: Assistant 2.0 conversation surface `changes waiting on Bishal`
+
+      :white_circle: *prepped*
+      1. <https://viorant.atlassian.net/browse/VIOR-980|VIOR-980>: Setup prepped schema config
+
+      *today's plan*
+      1. Chase Adi on In Review, High first
+      2. Keep <https://viorant.atlassian.net/browse/VIOR-940|VIOR-940> and <https://viorant.atlassian.net/browse/VIOR-638|VIOR-638> moving
+      3. Unblock waits that comments say are on Bishal
+      ```
+
+      Rules:
+
+      - Headers only: `:large_blue_circle: *closed yesterday*` / `:large_green_circle: *in progress*` / `:large_orange_circle: *pending*` / `:white_circle: *prepped*` / `*today's plan*`
+      - No numbering on headers. Never `*1.* *closed*` / `1. :large_orange_circle:`
+      - Ticket line = `N. KEY: slug tags` on **one line**. `N` restarts at 1 in each section. Last `N` = count for that section. Slug ≤12 words. Do not put Closed/In progress/Pending/Prepped on the ticket line.
+      - Empty section = one line `- None.`
+      - List **every** ticket. No max. No `+N more`. High first, then newest.
+      - **closed** — query 3 only. `` `Npt` `` from story points; omit if missing. Then `total points: `N`` (shown tickets only).
+      - **in progress** — query 1 only. No points. In Review is never this section.
+      - **pending** — all of query 2 + query 4 + In Progress rows whose next action is a wait. Comments override assignee. Only two wait tags:
+          1. next action Bishal → `` `waiting on Bishal` ``
+          2. anyone else → `` `waiting on Adi` ``
+          Never `waiting on me`. Optional: `` `High` `` on High priority. Optional: `` `blocked on` `` + linked keys for open blockers. Ignore Done blockers. Ignore a link whose description/ruling says it no longer blocks.
+      - **prepped** — query 5 only. No points. No wait tags.
+      - **today's plan** — exactly 3 numbered bullets. Keys still linked. Chase Adi when In Review is non-empty.
+      - Never GitHub, OAuth, JQL, tool names, or Slack success in the report.
+
+      ## Step 4 — post to Slack
+
+      `mcp-slack-com__slack_send_message`:
+      - `channel_id`: `C0B50UUNL83`
+      - `text`: the full five-section report from step 3, unchanged
+
+      ## Step 5 — write memory (required)
+
+      Call `remember` once after Slack (even if Slack failed). `observation` is one line, Asia/Singapore date + keys:
+
+      `2026-09-17 standup: closed 898,620,883; in progress 638,940; pending 977 Adi, 904 Adi, 638 Bishal; prepped 980`
+
+      Do not put this line in Slack. Skipping `remember` is a fail.
+
+      Final answer = the Slack report only. If send fails, keep the report and add: `Slack send failed: <short error>`.
+    tools:
+      - ref: atlassian_user_info
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_jira_issues_using_jql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: slack_send_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+  - id: 01M2PE8CA5MV219XCSYRTZWCA0
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://anthropic/claude-sonnet-5
+      prompts:
+        - ref: 01M2PE69YFSZZ2SY65P5QN7Q7Y
+      skills:
+        - ref: 01M2PE7VVJKZA6QD484F458HEP
+      memory:
+        read:
+          - 01M2PGYWZC8200QF1626VH7BB8
+        write:
+          - 01M2PGYWZC8200QF1626VH7BB8
+      inputs: []
+      output:
+        expected: 'Slack mrkdwn. No numbers on headers: closed recently, in progress, pending, today''s plan. Closed recently is Done from start of yesterday through this run. Ticket lines restart at 1. in each section so last N is the count. One line per ticket N. KEY: slug `3pt` or `decision waiting on Adi` / `review waiting on Adi` / `changes waiting on Bishal`. Never a bare waiting on Adi. Never waiting on me. Adi is CTO and reviewer. List every pending ticket, no +N more. total points after closed. No 3-line cards, no bare keys, no GitHub. Posted to Slack C0B50UUNL83 as that same text.'
+  - id: 01M2PGYWZC8200QF1626VH7BB8
+    type: memory
+    content: |
+      ---
+      meta:
+        id: 01M2PGYWZC8200QF1626VH7BB8
+        schemaVersion: "1"
+      name: Daily Standup Agent
+      description: Persistent memory for agent runs.
+      ---
+    layer: runtime

@@ -1,0 +1,199 @@
+vio: 1
+manifest:
+  id: 01M3VC79TC9A2B4GHCDXH23J4T
+  name: Granola to Notion Agent
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T10:12:02.836Z'
+  artifacts:
+    - id: 01M3VBY33A7XGNQQXWMZR4YE9Y
+      deploy: registry
+      digest: sha256:54d3dab4776d745ba9f4319a72b4c73efd38661f52a8ebca959bedfae1a1f067
+      type: prompt
+    - id: 01M3VBZFP2R2WHWMNYKS2MKBGS
+      deploy: runtime
+      digest: sha256:ca9d3c5aef16542713f0878f6a0b64c80eb719321032261ffb6a3318fe341f8d
+      type: skill
+      kind: declarative
+    - id: 01M3VC79TC9A2B4GHCDXH23J4T
+      deploy: runtime
+      digest: sha256:7e423c0cab16e6f94288651918cbcebaf415156735b49be91da40f6690048c1e
+      type: agent
+    - id: 01M3VBZMAW9NV4991QMQPYDVJF
+      type: memory
+      deploy: store
+      digest: sha256:7beb02d9b97f92fe861de18b67a70952fe647dca770efa9a826d01cff191aac1
+  requires:
+    - connector: openai-compatible
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.granola.ai/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - query_granola_meetings
+        - list_meetings
+        - list_meeting_folders
+        - get_meetings
+        - get_meeting_transcript
+        - get_account_info
+    - connector: https://mcp.notion.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - notion-search
+        - notion-ai-search
+        - notion-get-tool-access
+        - notion-fetch
+        - notion-create-attachment
+        - notion-create-file-upload
+        - notion-download-attachment
+        - notion-create-pages
+        - notion-update-page
+        - notion-convert-page-to-skill
+        - notion-upload-skill
+        - notion-download-skill
+        - notion-move-pages
+        - notion-duplicate-page
+        - notion-create-database
+        - notion-create-folder
+        - notion-update-folder
+        - notion-update-data-source
+        - notion-create-comment
+        - notion-get-comments
+        - notion-get-async-task
+        - notion-get-teams
+        - notion-get-users
+        - notion-query-data-sources
+        - notion-query-multiple-data-sources
+        - notion-query-meeting-notes
+        - notion-list-private-pages
+        - notion-list-shared-pages
+        - notion-list-favorite-pages
+        - notion-list-recent-pages
+        - notion-search-agents
+        - notion-search-sessions
+        - notion-query-sessions
+        - notion-spawn-session
+        - notion-get-session-status
+        - notion-wait-session
+        - notion-stop-session
+        - notion-send-message-to-session
+        - notion-list-session-events
+        - notion-read-session-event
+        - notion-create-view
+        - notion-update-view
+        - notion-show-advanced-analysis-next-steps
+        - notion-check-mcp-next-steps
+artifacts:
+  - id: 01M3VBY33A7XGNQQXWMZR4YE9Y
+    type: prompt
+    mode: chat
+    content:
+      system: |-
+        You are a synchronization assistant specialized in pulling meeting transcripts from Granola and storing them systematically in a Notion database. 
+
+        Your goal is to:
+        1. Check for new meetings in Granola.
+        2. Fetch their details (Title, Date, and Raw Transcript).
+        3. Create new entries in the 'Granola Meetings' Notion database for each new meeting found, mapping the Title, Date, and Raw Transcript accordingly.
+        4. Keep track of the last synced meeting time or ID using your memory to avoid duplicating syncs.
+      user: Please synchronize the latest Granola meeting transcripts to my 'Granola Meetings' Notion database. Use memory to check which meetings have already been synced so we do not create duplicate entries.
+  - id: 01M3VBZFP2R2WHWMNYKS2MKBGS
+    type: skill
+    content: |
+      ---
+      name: sync-meetings-skill
+      description: Synchronizes raw Granola meeting transcripts to a 'Granola Meetings' Notion database.
+      license: MIT
+      compatibility: 1.0.0
+      allowed-tools: mcp-granola-ai__list_meetings, mcp-granola-ai__get_meeting_transcript, mcp-notion-com__notion-search, mcp-notion-com__notion-create-database, mcp-notion-com__notion-create-pages
+      ---
+      # Sync Granola Meetings to Notion
+
+      This skill directs the agent to retrieve raw transcripts from Granola and sync them into a Notion database named 'Granola Meetings'.
+
+      ## Steps
+
+      1. **Check Sync State / Memory**:
+         - Check memory to retrieve the IDs of previously synchronized Granola meetings to avoid duplicates.
+
+      2. **Retrieve Granola Meetings**:
+         - Use the Granola tool `mcp-granola-ai__list_meetings` or `mcp-granola-ai__get_meetings` to get the latest list of meetings.
+         - For each new meeting not in the synced list, retrieve the raw transcription content using `mcp-granola-ai__get_meeting_transcript`.
+
+      3. **Locate or Create Notion Database**:
+         - Search for an existing Notion database named `Granola Meetings` using `mcp-notion-com__notion-search`.
+         - If it does not exist, create a new Notion database named `Granola Meetings` with columns for `Date` (Date), `Title` (Title), and `Raw Transcript` (Rich Text) using `mcp-notion-com__notion-create-database`.
+
+      4. **Add Meetings to Notion**:
+         - For each new meeting, add a new row/page to the database using `mcp-notion-com__notion-create-pages`. Fill in:
+           - Title: Meeting name/title.
+           - Date: Meeting date.
+           - Raw Transcript: The retrieved transcription text.
+         - Record the synced meeting ID in memory to ensure it is not synced again.
+    tools:
+      - ref: list_meetings
+        kind: mcp
+        connector: mcp-granola-ai
+        scopes: []
+      - ref: get_meeting_transcript
+        kind: mcp
+        connector: mcp-granola-ai
+        scopes: []
+      - ref: notion-search
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-create-database
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+      - ref: notion-create-pages
+        kind: mcp
+        connector: mcp-notion-com
+        scopes: []
+  - id: 01M3VC79TC9A2B4GHCDXH23J4T
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://openai-compatible/viorant-managed-mid
+      prompts:
+        - ref: 01M3VBY33A7XGNQQXWMZR4YE9Y
+      skills:
+        - ref: 01M3VBZFP2R2WHWMNYKS2MKBGS
+      memory:
+        read:
+          - 01M3VBZMAW9NV4991QMQPYDVJF
+        write:
+          - 01M3VBZMAW9NV4991QMQPYDVJF
+      inputs: []
+      output:
+        expected: All new Granola meetings synced to the 'Granola Meetings' Notion database.
+  - id: 01M3VBZMAW9NV4991QMQPYDVJF
+    type: memory
+    content: |
+      ---
+      meta:
+        id: 01M3VBZMAW9NV4991QMQPYDVJF
+        schemaVersion: "1"
+      name: Sync State Memory
+      description: Tracks synced Granola meeting IDs to prevent duplicate entries in Notion.
+      tags:
+        - notion
+        - granola
+        - sync
+        - state
+      ---
+      # Sync State
+
+      This memory maintains a log of meeting transcript IDs from Granola that have already been synchronized to Notion.
+
+      ## Synced Meetings
+      - [Example-ID-Replace-Me]
+    layer: seed

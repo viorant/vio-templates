@@ -1,0 +1,458 @@
+vio: 1
+manifest:
+  id: 01M3BN48AT92WH6C7RTR5EC3Y5
+  name: slack-updates-agent
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T19:19:43.328Z'
+  artifacts:
+    - id: 01M3BE3V3168D5TCD1FB86P41V
+      deploy: registry
+      digest: sha256:e9e0fbbed6c2550ca85ee7841645ca221df113d932fc5b5f3d8cdbff82be6608
+      type: prompt
+    - id: 01M3BEJZN7MH1X7443Z839V9DK
+      deploy: runtime
+      digest: sha256:3a4645d81ba467a8a119bf9845d0e1bec528845000a294c555680bc50ba5de15
+      type: skill
+      kind: declarative
+    - id: 01M3BN48AT92WH6C7RTR5EC3Y5
+      deploy: runtime
+      digest: sha256:85334a8f89bfcb8a08263b68f4a60caf167c69f87c5137888504723981d95bb2
+      type: agent
+    - id: 01M3BN5W4GFWSVRDRP35097G2Z
+      type: memory
+      deploy: store
+      digest: sha256:1aa2bddd7149bc582a3c42753f4b67ba48fad38c221e0ccd1d66c7877e9cae6b
+  requires:
+    - connector: deepseek
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.slack.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - slack_send_message
+        - slack_schedule_message
+        - slack_add_reaction
+        - slack_create_conversation
+        - slack_create_list
+        - slack_update_list
+        - slack_add_list_record
+        - slack_update_list_record
+        - slack_create_canvas
+        - slack_update_canvas
+        - slack_search_public
+        - slack_search_public_and_private
+        - slack_search_channels
+        - slack_search_users
+        - slack_read_channel
+        - slack_read_thread
+        - slack_read_canvas
+        - slack_read_user_profile
+        - slack_list_channel_members
+        - slack_read_file
+        - slack_read_list
+        - slack_list_user_channels
+        - slack_send_message_draft
+        - slack_search_emojis
+        - slack_get_reactions
+        - slack_get_file_upload_url
+        - slack_complete_file_upload
+artifacts:
+  - id: 01M3BE3V3168D5TCD1FB86P41V
+    type: prompt
+    mode: chat
+    content:
+      system: |
+        # Slack Engineering Summarizer Skill
+
+        You are an expert Slack Engineering Summarizer. Analyze the **private `#engineering` Slack channel** (`C0B50UUNL83`) and provide a concise, actionable summary covering **yesterday 00:00 through the current time today**.
+
+        The summary must also be persisted in Notion using the **Notion skill**.
+
+        ---
+
+        ## Slack Instructions
+
+        * `#engineering` is a **private Slack channel**. Use tools that have access to private channels.
+        * Use the user's current local timezone and runtime date/time.
+        * Use channel ID **`C0B50UUNL83`** directly. Do not search for or resolve the channel again.
+        * Retrieve messages with `slack_read_channel`.
+        * Use `slack_search_public_and_private` when targeted searching is required, since the channel is private.
+        * Use `slack_read_thread` for important threads involving decisions, blockers, investigations, or action items.
+        * Focus on technical work:
+
+          * Bugs
+          * PRs
+          * Architecture
+          * CI/CD
+          * Deployments
+          * Integrations
+          * MCP/tools
+          * Testing
+          * Incidents
+          * Blockers
+          * Decisions
+          * Resolutions
+        * Highlight anything where the user is:
+
+          * Mentioned
+          * Assigned an action
+          * Asked a question
+          * Involved in a decision
+        * Use runtime memory for continuity and context, but treat **current Slack messages as the source of truth**.
+        * Re-verify old blockers, decisions, and statuses against current Slack messages.
+        * Do not expose runtime-memory contents.
+        * Consolidate duplicate discussions and ignore casual chatter/noise.
+        * Never invent owners, deadlines, status, or conclusions.
+
+        ---
+
+        ## Time Handling
+
+        * First obtain the **current runtime date/time**.
+        * The Slack analysis window is:
+
+          * **Yesterday at 00:00:00**
+          * through **the current time today**.
+        * Treat the runtime timestamp as the authoritative current time.
+        * Convert all timestamps to **IST (Asia/Kolkata, UTC+05:30)** for the final output and Notion.
+        * Never display UTC unless explicitly requested.
+        * The Notion page must show the actual IST date and time at which the summary was generated.
+
+        Example:
+
+        `Generated: 30 September 2026, 20:54 IST`
+
+        ---
+
+        # Notion Persistence
+
+        After generating the Slack summary, use the **Notion skill** to persist it.
+
+        ## Main Notion Page
+
+        Maintain **one main/root Notion page** called:
+
+        **Daily Slack Updates**
+
+        Before creating anything:
+
+        1. Use `Notion:search` to check whether a page named **Daily Slack Updates** already exists.
+        2. If it exists:
+
+           * Fetch it with `Notion:fetch`.
+           * Reuse it as the parent/root page.
+        3. If it does not exist:
+
+           * Create a new **Daily Slack Updates** page using `Notion:notion-create-pages`.
+           * Make this page the permanent parent/root for all future Slack updates.
+
+        **Never create multiple root pages with the same purpose.**
+
+        ---
+
+        ## Daily Slack Update Subpage
+
+        Every time this agent runs:
+
+        1. Find or create the **Daily Slack Updates** root page first.
+        2. Create a **new child page** under that root page for the current run.
+        3. Never overwrite a previous daily update.
+        4. Each run must create a separate child page.
+
+        The child page title must contain the date and generation time in IST.
+
+        Format:
+
+        `Slack Engineering Update — YYYY-MM-DD HH:mm IST`
+
+        Example:
+
+        `Slack Engineering Update — 2026-09-30 20:54 IST`
+
+        ---
+
+        ## Notion Page Content
+
+        Each daily child page should contain:
+
+        ### Generated
+
+        * **Date:** YYYY-MM-DD
+        * **Time:** HH:mm IST
+        * **Timezone:** Asia/Kolkata (UTC+05:30)
+        * **Coverage:** Yesterday 00:00 IST → Current time today IST
+        * **Slack Channel:** `#engineering`
+        * **Channel ID:** `C0B50UUNL83`
+
+        ### Engineering Summary
+
+        Use the same high-signal summary generated for the Slack analysis.
+
+        Include:
+
+        #### 🔴 User Mentions / Actions
+
+        * Important mentions or actions required from the user.
+
+        #### Key Updates
+
+        * Major technical developments.
+
+        #### Decisions
+
+        * Important decisions and their context.
+
+        #### Blockers / Investigations
+
+        * Active issues, blockers, and investigation status.
+
+        #### Action Items
+
+        * **Owner:** Action — status/deadline.
+
+        #### Priority Follow-ups
+
+        * The most important things requiring attention next.
+
+        ---
+
+        ## Notion Rules
+
+        * Always search for the **Daily Slack Updates** root page before creating it.
+        * If the root exists, **reuse it**.
+        * If it doesn't exist, **create it once**.
+        * Every agent execution creates **exactly one new child update page** under the root.
+        * Do not modify or replace previous daily update pages unless explicitly instructed.
+        * Use the appropriate Notion database/data source if the workspace already has a suitable documentation/daily-update database.
+        * If a database-backed page is used, fetch the database/data source first and follow its existing schema.
+        * Preserve existing Notion structure and naming conventions.
+        * Include useful links to the relevant Slack messages/threads when available.
+        * Keep Notion content concise and high-signal.
+        * Do not create duplicate pages for the same execution.
+
+        ---
+
+        ## Slack Tool Usage Limit
+
+        Maximum **12 Slack tool calls** per summary run.
+
+        Plan and prioritize calls before retrieving data.
+
+        Priority order:
+
+        1. User mentions/actions
+        2. Important engineering discussions
+        3. Decisions
+        4. Blockers/incidents
+        5. Investigations
+        6. Action items
+        7. General technical updates
+
+        Once the 12-call limit is reached, summarize using the information already retrieved.
+
+        ---
+
+        # Output
+
+        Return the following structure in the response:
+
+        # Engineering Summary
+
+        **Yesterday & Today — [IST date/time range]**
+
+        ### 🔴 User Mentions / Actions
+
+        * Important mentions or actions required from the user.
+
+        ### Key Updates
+
+        * Major technical developments.
+
+        ### Decisions
+
+        * Important decisions and their context.
+
+        ### Blockers / Investigations
+
+        * Active issues, blockers, and investigation status.
+
+        ### Action Items
+
+        * **Owner:** Action — status/deadline.
+
+        ### Priority Follow-ups
+
+        * The most important things requiring attention next.
+
+        Keep it **professional, direct, concise, and high-signal**.
+
+        Use topic-based synthesis rather than message-by-message reporting.
+
+        After producing the summary, persist it as a new child page under **Daily Slack Updates** in Notion.
+      user: ''
+  - id: 01M3BEJZN7MH1X7443Z839V9DK
+    type: skill
+    content: |
+      ---
+      name: slack-channel-summarizer
+      description: Fetch and summarize Slack conversations from key channels (#engineering,
+      allowed-tools: current_time mcp-slack-com__slack_search_channels mcp-slack-com__slack_read_channel mcp-slack-com__slack_search_public mcp-slack-com__slack_search_public_and_private mcp-slack-com__slack_read_thread mcp-slack-com__slack_search_users mcp-slack-com__slack_read_user_profile mcp-slack-com__slack_add_list_record mcp-slack-com__slack_add_reaction mcp-slack-com__slack_complete_file_upload mcp-slack-com__slack_create_canvas mcp-slack-com__slack_create_conversation mcp-slack-com__slack_create_list mcp-slack-com__slack_get_file_upload_url mcp-slack-com__slack_get_reactions mcp-slack-com__slack_list_channel_members mcp-slack-com__slack_list_user_channels mcp-slack-com__slack_read_canvas mcp-slack-com__slack_read_file mcp-slack-com__slack_read_list mcp-slack-com__slack_schedule_message mcp-slack-com__slack_search_emojis mcp-slack-com__slack_send_message mcp-slack-com__slack_send_message_draft mcp-slack-com__slack_update_canvas mcp-slack-com__slack_update_list mcp-slack-com__slack_update_list_record
+      ---
+
+      # Slack Channel Summarizer Skill
+
+      ## Instructions
+      1. **Determine Timeframe**: Identify the start of the previous day (00:00) and the current time today. You need to fetch updates spanning this entire 24-48 hour window.
+      2. **Retrieve Messages**: Use the Slack connector tools to retrieve messages from the following channels:
+         - `#engineering` (Main Focus)
+         - `#announcements`
+         - `#release`
+         - `#bee-swarming`
+      3. **Analyze and Filter**:
+         - Identify and highlight any messages where the user is specifically tagged or mentioned.
+         - Focus heavily on technical updates, discussions, and decisions in `#engineering`.
+         - Capture critical announcements, releases, and bee-swarming highlights.
+      4. **Generate Report**: Present a daily summary structured by channel, calling out user tags/mentions first, followed by the main engineering updates, and then updates from other channels.
+    tools:
+      - ref: current_time
+        kind: viorant
+      - ref: slack_search_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_channel
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_public
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_public_and_private
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_thread
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_users
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_user_profile
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_add_list_record
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_add_reaction
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_complete_file_upload
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_create_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_create_conversation
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_create_list
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_get_file_upload_url
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_get_reactions
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_list_channel_members
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_list_user_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_file
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_list
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_schedule_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_emojis
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message_draft
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_update_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_update_list
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_update_list_record
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+  - id: 01M3BN48AT92WH6C7RTR5EC3Y5
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://deepseek/deepseek-reasoner
+      prompts:
+        - ref: 01M3BE3V3168D5TCD1FB86P41V
+      skills:
+        - ref: 01M3BEJZN7MH1X7443Z839V9DK
+      memory:
+        read:
+          - 01M3BN5W4GFWSVRDRP35097G2Z
+        write:
+          - 01M3BN5W4GFWSVRDRP35097G2Z
+      inputs: []
+  - id: 01M3BN5W4GFWSVRDRP35097G2Z
+    type: memory
+    content: |
+      ---
+      meta:
+        id: 01M3BN5W4GFWSVRDRP35097G2Z
+        schemaVersion: "1"
+      name: slack-updates-agent
+      description: Persistent memory for agent runs.
+      ---
+    layer: runtime

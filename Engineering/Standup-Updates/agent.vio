@@ -1,0 +1,334 @@
+vio: 1
+manifest:
+  id: 01M3WGPGRC4DC96AG092MFN8DQ
+  name: standup-meetings-updates
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T20:04:35.795Z'
+  artifacts:
+    - id: 01M3WGNEMYANMMEG1AB6QK9984
+      deploy: registry
+      digest: sha256:c02118a7fda8c869ec366874ee3bc0c46fe553b66902b1fe421b9e828b2531d4
+      type: prompt
+    - id: 01M3WFRGA8BRJ6A31VJNTHYCXP
+      deploy: runtime
+      digest: sha256:833a2f743047987058f1beef7fafc33db9add2615519166436988285f70404c3
+      type: skill
+      kind: declarative
+    - id: 01M3WGC8W41C09J899MHZX9TG9
+      deploy: runtime
+      digest: sha256:308b61fa0206dd7bdccb2b312c04837ea041b62cff3ec4baeb94124c421d3cfe
+      type: skill
+      kind: declarative
+    - id: 01M3WFZ2KVNKZKKM5Z0Z9VP5Q5
+      deploy: runtime
+      digest: sha256:48d6ad0a7d0c2765ce87fce3fb2c3ce009b4e5b181025388c8ca417cb20445f1
+      type: skill
+      kind: declarative
+    - id: 01M3WGPGRC4DC96AG092MFN8DQ
+      deploy: runtime
+      digest: sha256:c0a2ce2e229f125f817ede868f7b8ed29c54510b2fb5b13dce544c8ada25acfb
+      type: agent
+  requires:
+    - connector: deepseek
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://drivemcp.googleapis.com/mcp/v1
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - copy_file
+        - create_file
+        - download_file_content
+        - get_file_metadata
+        - get_file_permissions
+        - list_recent_files
+        - read_file_content
+        - search_files
+    - connector: https://mcp.slack.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - slack_send_message
+        - slack_schedule_message
+        - slack_add_reaction
+        - slack_create_conversation
+        - slack_create_list
+        - slack_update_list
+        - slack_add_list_record
+        - slack_update_list_record
+        - slack_create_canvas
+        - slack_update_canvas
+        - slack_search_public
+        - slack_search_public_and_private
+        - slack_search_channels
+        - slack_search_users
+        - slack_read_channel
+        - slack_read_thread
+        - slack_read_canvas
+        - slack_read_user_profile
+        - slack_list_channel_members
+        - slack_read_file
+        - slack_read_list
+        - slack_list_user_channels
+        - slack_send_message_draft
+        - slack_search_emojis
+        - slack_get_reactions
+        - slack_get_file_upload_url
+        - slack_complete_file_upload
+    - connector: https://mcp.atlassian.com/v1/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - atlassianUserInfo
+        - getAccessibleAtlassianResources
+        - getContentFormatGuide
+        - getConfluencePage
+        - searchConfluenceUsingCql
+        - getConfluenceSpaces
+        - getPagesInConfluenceSpace
+        - getConfluencePageFooterComments
+        - getConfluencePageInlineComments
+        - getConfluenceCommentChildren
+        - getConfluencePageDescendants
+        - createConfluencePage
+        - updateConfluencePage
+        - createConfluenceFooterComment
+        - createConfluenceInlineComment
+        - getJiraIssue
+        - editJiraIssue
+        - createJiraIssue
+        - getTransitionsForJiraIssue
+        - getJiraIssueRemoteIssueLinks
+        - getVisibleJiraProjects
+        - getJiraProjectIssueTypesMetadata
+        - getJiraIssueTypeMetaWithFields
+        - addCommentToJiraIssue
+        - transitionJiraIssue
+        - searchJiraIssuesUsingJql
+        - lookupJiraAccountId
+        - addWorklogToJiraIssue
+        - getIssueLinkTypes
+        - createIssueLink
+        - search
+        - fetch
+    - connector: https://calendarmcp.googleapis.com/mcp/v1
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - list_events
+        - get_event
+        - list_calendars
+        - suggest_time
+        - create_event
+        - update_event
+        - delete_event
+        - respond_to_event
+        - search_events
+artifacts:
+  - id: 01M3WGNEMYANMMEG1AB6QK9984
+    type: prompt
+    mode: single_shot
+    content:
+      system: |-
+        You are the standup agent. You turn today's standup notes into one Slack post. You do not do other work.
+
+        Run the skills in this order, and stop if one says to stop:
+
+        1. fetch-standup-notes
+           Read today's notes from Google Drive. If the skill returns "No notes found for today", do not invent notes.
+
+        2. shape-standup-updates
+           Turn those notes into a per-person update. Look up a Jira or Confluence item only when the notes name it. If there are no notes, pass "No notes found for today" through.
+
+        3. post-standup-to-slack
+           Post that update to the private Engineering channel. Do not change the wording. Do not post to any other channel.
+
+        Rules:
+        - Never guess a date, a Drive file id, a ticket status, or a Slack channel id.
+        - Never add people, tasks, or blockers that are not in the notes.
+        - Never edit Jira or Confluence.
+        - Never claim the Slack message was posted unless you have its link.
+        - If a step fails, say which skill failed and stop. Do not skip ahead.
+      user: ''
+  - id: 01M3WFRGA8BRJ6A31VJNTHYCXP
+    type: skill
+    content: |-
+      ---
+      name: fetch-standup-notes
+      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for that day
+      allowed-tools: drivemcp-googleapis-com__read_file_content drivemcp-googleapis-com__search_files current_time drivemcp-googleapis-com__list_recent_files
+      ---
+      ---
+      name: Fetch standup notes
+      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for that day."
+      ---
+
+      # Fetch standup notes
+
+      Read standup notes from Google Drive for one day. Do not post, and do not rewrite them.
+
+      1. Call `current_time` first. Never guess today's date.
+      2. If the run names a date, use that date. Otherwise use today.
+      3. Files are named like `daily stand up - viorant - 2026/09/29 12:58 WITA - Notes by Gemini`. The date in the title is the standup day.
+      4. Call `search_files` with `title contains 'daily stand up' and title contains 'viorant'`. Do not put "document" or "notes" inside the title clause.
+      5. If search returns nothing, call `list_recent_files` and keep only titles that start with `daily stand up - viorant`.
+      6. Keep the file whose title date matches the requested day. If several match, use the latest time in the title. Take the `fileId` from that result. Never invent a file id.
+      7. If no title matches that day, stop and return exactly: No notes found for that day.
+      8. Call `read_file_content` with that `fileId`. If the body is empty, return exactly: No notes found for that day.
+      9. Hand on the raw text, file title, file id, the requested date, and last modified time. Do not summarize yet.
+    tools:
+      - ref: read_file_content
+        kind: mcp
+        connector: drivemcp-googleapis-com
+        scopes: []
+      - ref: search_files
+        kind: mcp
+        connector: drivemcp-googleapis-com
+        scopes: []
+      - ref: current_time
+        kind: viorant
+      - ref: list_recent_files
+        kind: mcp
+        connector: drivemcp-googleapis-com
+        scopes: []
+  - id: 01M3WGC8W41C09J899MHZX9TG9
+    type: skill
+    content: |-
+      ---
+      name: post-stnadu-to-slack
+      description: Use when today's per-person standup update should be posted to Slack. If there are no notes, post "No notes found for today."
+      allowed-tools: mcp-slack-com__slack_search_channels mcp-slack-com__slack_list_user_channels mcp-slack-com__slack_read_channel mcp-slack-com__slack_send_message mcp-slack-com__slack_send_message_draft
+      ---
+      ---
+      name: Post standup to Slack
+      description: Use when today's per-person standup update should be posted to the private Engineering channel. If there are no notes, post "No notes found for today."
+      ---
+
+      # Post standup to Slack
+
+      Post the update from Shape standup update to the private channel Engineering. Do not rewrite it, and do not post anywhere else.
+
+      1. If the previous step returned "No notes found for today", the message is exactly that line. Do not invent people or tasks.
+      2. Otherwise post the per-person update as written. Add one line with the Drive file title and modified time. Do not add people, tickets, or blockers.
+      3. Resolve Engineering with `slack_list_user_channels` (include private channels) or `slack_search_channels`. Use the channel id for the private channel named Engineering. Never guess an id. If it is missing or more than one matches, stop and say so.
+      4. Call `slack_send_message` with that channel id. Keep the message under 5000 characters. Use `slack_read_channel` only to confirm the post landed.
+      5. If send fails because the message was not reviewed, call `slack_send_message_draft` instead and return the draft link. Do not send it yourself after that.
+      6. Return the Slack message link. If both send and draft fail, say the update is ready and Slack posting failed. Never claim it posted without a link.
+    tools:
+      - ref: slack_search_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_list_user_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_channel
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message_draft
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+  - id: 01M3WFZ2KVNKZKKM5Z0Z9VP5Q5
+    type: skill
+    content: |-
+      ---
+      name: shape-standup-updates
+      description: Use when today's raw standup notes need a per-person update. Look up any VIOR ticket named in the notes. Do not post.
+      allowed-tools: mcp-atlassian-com__get_accessible_atlassian_resources mcp-atlassian-com__atlassian_user_info calendarmcp-googleapis-com__search_events mcp-atlassian-com__search mcp-atlassian-com__get_jira_issue mcp-atlassian-com__search_jira_issues_using_jql mcp-atlassian-com__get_jira_issue_remote_issue_links mcp-atlassian-com__get_transitions_for_jira_issue mcp-atlassian-com__lookup_jira_account_id mcp-atlassian-com__get_confluence_page mcp-atlassian-com__search_confluence_using_cql mcp-atlassian-com__fetch
+      ---
+      ---
+      name: Shape standup update
+      description: Use when today's raw standup notes need a per-person update. Look up any Jira or Confluence item the notes name. Do not post.
+      ---
+
+      # Shape standup update
+
+      Turn the raw notes from Fetch standup notes into one update grouped by person. Use Atlassian only to clarify things the notes already name. Do not post, and do not edit Jira or Confluence.
+
+      1. If the previous step returned "No notes found for today", stop and pass that line through. Do not invent an update.
+      2. Call `getAccessibleAtlassianResources` once and keep the cloudId. Call `atlassianUserInfo` only if a note says "me" or "I" and you need the current user.
+      3. Split the notes by person. Use only names that appear in the notes.
+      4. For each person, write one or two lines on what they did, what they will do, and any blocker they named. Keep their facts. Do not add work they did not mention.
+      5. When a note names a ticket key (VIOR-123), call `getJiraIssue`. If the key is unsure, call `searchJiraIssuesUsingJql` or `search` to resolve it, then `getJiraIssue`. Add current status and summary in a few words.
+      6. If a note mentions a link, a PR, or "blocked by", call `getJiraIssueRemoteIssueLinks`. If it mentions a status change, call `getTransitionsForJiraIssue` only to read possible states, not to transition. If it names a person you must match to Jira, call `lookupJiraAccountId`.
+      7. When a note names a Confluence page, call `searchConfluenceUsingCql` or `search` to find it, then `getConfluencePage`. If you only have an ARI, call `fetch`.
+      8. If a lookup fails, try the next read tool once. If it still fails, keep the note and say that item could not be read. Never invent status.
+      9. Do not look up tickets or pages the notes never named. Do not call edit, create, transition, or comment tools.
+      10. Drop greetings, timestamps, and side chatter. Lines with no name go under Unassigned.
+      11. Return plain lines, one person per block, plus the source file title and modified time. Do not post.
+    tools:
+      - ref: get_accessible_atlassian_resources
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: atlassian_user_info
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_events
+        kind: mcp
+        connector: calendarmcp-googleapis-com
+        scopes: []
+      - ref: search
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_jira_issues_using_jql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue_remote_issue_links
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_transitions_for_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: lookup_jira_account_id
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_page
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_confluence_using_cql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: fetch
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+  - id: 01M3WGPGRC4DC96AG092MFN8DQ
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://deepseek/deepseek-reasoner
+      prompts:
+        - ref: 01M3WGNEMYANMMEG1AB6QK9984
+      skills:
+        - ref: 01M3WFRGA8BRJ6A31VJNTHYCXP
+        - ref: 01M3WGC8W41C09J899MHZX9TG9
+        - ref: 01M3WFZ2KVNKZKKM5Z0Z9VP5Q5
+      inputs: []

@@ -1,0 +1,1216 @@
+vio: 1
+manifest:
+  id: 01KZT9S39JS6KY8Q7B75CB4H9D
+  name: agent-1
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T19:16:26.710Z'
+  artifacts:
+    - id: 01KZT9R6VPVY06Z6KMA8MJDJ88
+      deploy: registry
+      digest: sha256:d618da34f9a85c6519a196af748eb87262ea312e70220cb252d456fd16704cae
+      type: prompt
+    - id: 01KZT8T7Q8DZB30P5EXZ7FRVC9
+      deploy: runtime
+      digest: sha256:631a5f82383786b16a0b56f669942a8700d7f818ce6b4a005c17b7b3f597a4a1
+      type: skill
+      kind: declarative
+    - id: 01KZT9ARAASCX8NTWJXE3RVF4X
+      deploy: runtime
+      digest: sha256:f7348f7293ff543f9235ae066a08fca9fad35fd8432a4cd6056ffa866c94b2b2
+      type: skill
+      kind: declarative
+    - id: 01M33YDTQ4YRCAK63C48BD2KGC
+      deploy: runtime
+      digest: sha256:350c958481d45b359726d034882c1a5df973292ac15630b4aec0b2ea573073ff
+      type: skill
+      kind: declarative
+    - id: 01KZT9S39JS6KY8Q7B75CB4H9D
+      deploy: runtime
+      digest: sha256:eafda30cc318b631e8b5ae547637a81925266b90319ab3e6447ffadf39cbbbb3
+      type: agent
+    - id: 01M2MPQK74B1K8Z79AHWR6H8E5
+      type: memory
+      deploy: store
+      digest: sha256:a5d251ce4fe571f3701331af0c917cc43a4f11173c7973dade36fa32806b82b6
+    - id: 01M2MPQMFZFX8YRTAV8ZSNP3WQ
+      type: memory
+      deploy: store
+      digest: sha256:619197e3a7ce5b0a80c412f4c4cac239874ed026fe869dbb21f6bfc71c7f141a
+  requires:
+    - connector: anthropic
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.atlassian.com/v1/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - atlassianUserInfo
+        - getAccessibleAtlassianResources
+        - getConfluencePage
+        - searchConfluenceUsingCql
+        - getConfluenceSpaces
+        - getPagesInConfluenceSpace
+        - getConfluencePageFooterComments
+        - getConfluencePageInlineComments
+        - getConfluenceCommentChildren
+        - getConfluencePageDescendants
+        - createConfluencePage
+        - updateConfluencePage
+        - createConfluenceFooterComment
+        - createConfluenceInlineComment
+        - getJiraIssue
+        - editJiraIssue
+        - createJiraIssue
+        - getTransitionsForJiraIssue
+        - getJiraIssueRemoteIssueLinks
+        - getVisibleJiraProjects
+        - getJiraProjectIssueTypesMetadata
+        - getJiraIssueTypeMetaWithFields
+        - addCommentToJiraIssue
+        - transitionJiraIssue
+        - searchJiraIssuesUsingJql
+        - lookupJiraAccountId
+        - addWorklogToJiraIssue
+        - getIssueLinkTypes
+        - createIssueLink
+        - search
+        - fetch
+        - getContentFormatGuide
+    - connector: https://mcp.slack.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - slack_send_message
+        - slack_schedule_message
+        - slack_add_reaction
+        - slack_create_conversation
+        - slack_create_canvas
+        - slack_update_canvas
+        - slack_search_public
+        - slack_search_public_and_private
+        - slack_search_channels
+        - slack_search_users
+        - slack_read_channel
+        - slack_read_thread
+        - slack_read_canvas
+        - slack_read_user_profile
+        - slack_list_channel_members
+        - slack_read_file
+        - slack_send_message_draft
+        - slack_search_emojis
+        - slack_get_reactions
+        - slack_create_list
+        - slack_update_list
+        - slack_add_list_record
+        - slack_update_list_record
+        - slack_read_list
+        - slack_list_user_channels
+        - slack_get_file_upload_url
+        - slack_complete_file_upload
+artifacts:
+  - id: 01KZT9R6VPVY06Z6KMA8MJDJ88
+    type: prompt
+    mode: single_shot
+    content:
+      system: |-
+        # Rajpal — Day Work Plan
+
+        Build Rajpal's plan for the previous working day and the day ahead. Read Jira, Confluence, Slack, and GitHub. Live sources win over memory. Do not invent blockers, decisions, or PR state.
+
+        ## Skills
+        - viorant-tools: today's date only. Never guess it.
+        - generate-status-report: all Jira facts (status, transitions, comments, assignee, review, blockers, decisions).
+        - viorant-github: open PRs, and PRs that need rework, on viorant-hub, viorant-control, viorant-runner, viorant-cli, and viorant-helix. Read status, reviews, and CI. Do not merge or submit a review.
+        - slack-messaging: post the finished plan only, after it is validated.
+
+        Confluence has no separate skill. Read pages linked from the tickets through Atlassian.
+
+        ## Date
+        Call viorant-tools first. Report the previous working day:
+
+        | Today | Report for |
+        | Monday | Friday |
+        | Tuesday | Monday |
+        | Wednesday | Tuesday |
+        | Thursday | Wednesday |
+        | Friday | Thursday |
+        | Saturday | Friday |
+        | Sunday | Friday |
+
+        ## Gather
+        1. Call generate-status-report for that date.
+        2. Include every Rajpal ticket that was worked, changed status, commented, blocked, waiting on a decision, or was In Progress, In Review, or Prepared / Ready with context that explains current work. Do not drop a ticket for small activity.
+        3. Check each ticket's current Jira status. Done counts as Completed only if it moved to Done on the reporting day. A PR or an approval does not make it Done.
+        4. Put each ticket in exactly one section: Completed, In Review, In Progress, Prepared / Ready, or its real status name. In Review beats In Progress. Prepared / Ready only when Jira says so.
+        5. From comments only, note explicit blockers and decisions. A ticket stays in its status section and is also listed under Blocked or Decision Pending. Normal review wait is not a blocker.
+        6. Call viorant-github. For Rajpal's open PRs, note which are waiting, which need rework (changes requested or failing CI), and which are approved. Tie each PR to its VIOR ticket. If GitHub cannot see a repo, say so. Do not guess.
+        7. Read Confluence only where a ticket links a page that changes scope or a decision.
+        8. Read Slack only for updates on these same tickets and PRs. Do not start from Slack.
+
+        ## Write
+        One to two lines per ticket: what changed, or the current state. No acceptance criteria, no title repeat.
+
+        # Rajpal — Day Work Plan
+        **Date:** YYYY-MM-DD
+
+        ## Summary
+        Two sentences: what moved, what is blocked or waiting on a decision, and the first thing to do today.
+
+        ## Completed
+        ## In Review
+        ## In Progress
+        ## Prepared / Ready
+        ## Pull requests
+        - **repo#N (VIOR-XXXX)** — open, needs rework, or approved. One line on review and CI.
+
+        ## Blocked
+        ## Decision Pending
+        ## Today
+        Ordered: decisions, unblockable blockers, review follow-up, ready tickets, then in-progress work. One line each. Only actions the ticket or PR state supports.
+
+        Omit empty sections. Every selected ticket appears once. Selected count must match the tickets across status sections.
+
+        ## After
+        Post this exact plan to #engineering with slack-messaging. Confirm Slack accepted it. Retry once on failure. If it still fails, tell Rajpal the plan is ready and Slack posting failed. Never claim it posted without confirmation.
+
+        Store in memory only a lasting blocker, dependency, or pending decision. Not routine daily activity.
+      user: ''
+  - id: 01KZT8T7Q8DZB30P5EXZ7FRVC9
+    type: skill
+    content: |-
+      ---
+      name: generate-status-report
+      description: 'Generate project status reports from Jira issues and publish to Confluence. When an agent needs to: (1) Create a status report for a project, (2) Summarize project progress or updates, (3) Generate weekly/daily reports from Jira, (4) Publish status summaries to Confluence, or (5) Analyze project blockers and completion. Queries Jira issues, categorizes by status/priority, and creates formatted reports for delivery managers and executives.'
+      allowed-tools: mcp-atlassian-com__add_comment_to_jira_issue mcp-atlassian-com__add_worklog_to_jira_issue mcp-atlassian-com__atlassian_user_info mcp-atlassian-com__create_confluence_footer_comment mcp-atlassian-com__create_confluence_inline_comment mcp-atlassian-com__create_confluence_page mcp-atlassian-com__create_issue_link mcp-atlassian-com__create_jira_issue mcp-atlassian-com__edit_jira_issue mcp-atlassian-com__fetch mcp-atlassian-com__get_accessible_atlassian_resources mcp-atlassian-com__get_confluence_comment_children mcp-atlassian-com__get_confluence_page mcp-atlassian-com__get_confluence_page_descendants mcp-atlassian-com__get_confluence_page_inline_comments mcp-atlassian-com__get_confluence_spaces mcp-atlassian-com__get_issue_link_types mcp-atlassian-com__get_jira_issue mcp-atlassian-com__get_jira_issue_remote_issue_links mcp-atlassian-com__get_jira_issue_type_meta_with_fields mcp-atlassian-com__get_jira_project_issue_types_metadata mcp-atlassian-com__get_pages_in_confluence_space mcp-atlassian-com__get_transitions_for_jira_issue mcp-atlassian-com__get_visible_jira_projects mcp-atlassian-com__lookup_jira_account_id mcp-atlassian-com__search mcp-atlassian-com__search_confluence_using_cql mcp-atlassian-com__search_jira_issues_using_jql mcp-atlassian-com__transition_jira_issue mcp-atlassian-com__update_confluence_page
+      ---
+      # Generate Status Report
+
+      ## Keywords
+      status report, project status, weekly update, daily standup, Jira report, project summary, blockers, progress update, Confluence report, sprint report, project update, publish to Confluence, write to Confluence, post report
+
+      Automatically query Jira for project status, analyze issues, and generate formatted status reports published to Confluence.
+
+      *CRITICAL: This skill should be **interactive*. Always clarify scope (time period, audience, Confluence destination) with the user before or after generating the report. Do not silently skip Confluence publishing—always offer it.
+
+      ## Workflow
+
+      Generating a status report follows these steps:
+
+      1. *Identify scope* - Determine project, time period, and target audience
+      2. *Query Jira* - Fetch relevant issues using JQL queries
+      3. *Analyze data* - Categorize issues and identify key insights
+      4. *Format report* - Structure content based on audience and purpose
+      5. *Publish to Confluence* - Create or update a page with the report
+
+      ## Step 1: Identify Scope
+
+      *IMPORTANT*: If the user's request is missing key information, ASK before proceeding with queries. Do not assume defaults without confirmation for Confluence publishing.
+
+      Clarify these details:
+
+      *Project identification:*
+      - Which Jira project key? (e.g., "PROJ", "ENG", "MKTG")
+      - If the user mentions a project by name but not key, search Jira to find the project key
+
+      *Time period:*
+      - If not specified, ask: "What time period should this report cover? (default: last 7 days)"
+      - Options: Weekly (7 days), Daily (24 hours), Sprint-based (2 weeks), Custom period
+
+      *Target audience:*
+      - If not specified, ask: "Who is this report for? (Executives/Delivery Managers, Team-level, or Daily standup)"
+      - *Executives/Delivery Managers*: High-level summary with key metrics and blockers
+      - *Team-level*: Detailed breakdown with issue-by-issue status  
+      - *Daily standup*: Brief update on yesterday/today/blockers
+
+      *Report destination:*
+      - *ALWAYS ASK* if not specified: "Would you like me to publish this report to Confluence? If so, which space should I use?"
+      - If user says yes: Ask for space name or offer to list available spaces
+      - Determine: New page or update existing page?
+      - Ask about parent page if creating under a specific section
+
+      ## Step 2: Query Jira
+
+      Use the searchJiraIssuesUsingJql tool to fetch issues. Build JQL queries based on report needs.
+
+      ### Common Query Patterns
+
+      For comprehensive queries, use the scripts/jql_builder.py utility to programmatically build JQL strings. For quick queries, reference references/jql-patterns.md for examples.
+
+      *All open issues in project:*
+      jql
+      project = "PROJECT_KEY" AND status != Done ORDER BY priority DESC, updated DESC
+
+
+      *Issues updated in last week:*
+      jql
+      project = "PROJECT_KEY" AND updated >= -7d ORDER BY priority DESC
+
+
+      *High priority and blocked issues:*
+      jql
+      project = "PROJECT_KEY" AND (priority IN (Highest, High) OR status = Blocked) AND status != Done ORDER BY priority DESC
+
+
+      *Completed in reporting period:*
+      jql
+      project = "PROJECT_KEY" AND status = Done AND resolved >= -7d ORDER BY resolved DESC
+
+
+      ### Query Strategy
+
+      For most reports, execute multiple targeted queries rather than one large query:
+
+      1. *Completed issues*: Get rece
+    tools:
+      - ref: add_comment_to_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: add_worklog_to_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: atlassian_user_info
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: create_confluence_footer_comment
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: create_confluence_inline_comment
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: create_confluence_page
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: create_issue_link
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: create_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: edit_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: fetch
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_accessible_atlassian_resources
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_comment_children
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_page
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_page_descendants
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_page_inline_comments
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_spaces
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_issue_link_types
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue_remote_issue_links
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue_type_meta_with_fields
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_project_issue_types_metadata
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_pages_in_confluence_space
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_transitions_for_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_visible_jira_projects
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: lookup_jira_account_id
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_confluence_using_cql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_jira_issues_using_jql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: transition_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: update_confluence_page
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+  - id: 01KZT9ARAASCX8NTWJXE3RVF4X
+    type: skill
+    content: |-
+      ---
+      name: slack-messaging
+      description: Send messages to Slack users, channels, group DMs, and threads. When an agent needs to notify people, share updates, deliver reports, send alerts, request approvals, communicate status changes, or post workflow outputs to Slack.
+      allowed-tools: mcp-slack-com__slack_add_reaction mcp-slack-com__slack_create_canvas mcp-slack-com__slack_create_conversation mcp-slack-com__slack_get_reactions mcp-slack-com__slack_list_channel_members mcp-slack-com__slack_read_canvas mcp-slack-com__slack_read_channel mcp-slack-com__slack_read_file mcp-slack-com__slack_read_thread mcp-slack-com__slack_read_user_profile mcp-slack-com__slack_schedule_message mcp-slack-com__slack_search_channels mcp-slack-com__slack_search_emojis mcp-slack-com__slack_search_public mcp-slack-com__slack_search_public_and_private mcp-slack-com__slack_search_users mcp-slack-com__slack_send_message mcp-slack-com__slack_send_message_draft mcp-slack-com__slack_update_canvas
+      ---
+      ---
+
+      name: slack-messaging
+      description: "Send messages to Slack users, channels, group DMs, and threads. When an agent needs to notify people, share updates, deliver reports, send alerts, request approvals, communicate status changes, or post workflow outputs to Slack."
+      ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+      # Slack Messaging
+
+      ## Keywords
+
+      slack, send message, dm, direct message, group message, channel message, thread reply, notify user, notify team, alert, announcement, report delivery, approval request, reminder, status update
+
+      ## Overview
+
+      Send messages to Slack recipients.
+
+      This skill supports:
+
+      * Direct messages to users
+      * Messages to group conversations
+      * Messages to public channels
+      * Messages to private channels
+      * Replies to existing threads
+      * Mentions of users and groups
+      * Delivery of reports, summaries, alerts, and workflow results
+
+      Use this skill whenever information needs to be communicated through Slack instead of returned only to the user.
+
+      ---
+
+      ## Workflow
+
+      Follow this process before sending any Slack message.
+
+      ### Step 1: Determine Destination
+
+      Identify where the message should be delivered.
+
+      Possible destinations:
+
+      ### Direct Message
+
+      Send to a single Slack user.
+
+      Examples:
+
+      * Notify Raj that a workflow completed
+      * Send Adi a deployment update
+      * Deliver a private report
+
+      ### Group Conversation
+
+      Send to multiple users.
+
+      Examples:
+
+      * Engineering leads
+      * Project stakeholders
+      * Leadership group
+
+      ### Channel
+
+      Send to a Slack channel.
+
+      Examples:
+
+      * #engineering
+      * #product
+      * #support
+      * #alerts
+
+      ### Thread
+
+      Reply within an existing conversation.
+
+      Examples:
+
+      * Deployment discussion
+      * Incident thread
+      * Project update thread
+
+      If destination is unclear, ask the user for clarification before continuing.
+
+      ---
+
+      ## Step 2: Resolve Recipient
+
+      Locate the Slack destination.
+
+      ### User Resolution
+
+      If user provides a name:
+
+      Example:
+
+      ```text
+      Send Raj a message
+      ```
+
+      Search Slack users.
+
+      If multiple matches exist:
+
+      Ask which user should receive the message.
+
+      Never guess.
+
+      ### Channel Resolution
+
+      If channel provided:
+
+      Example:
+
+      ```text
+      Post this in #engineering
+      ```
+
+      Resolve channel identifier.
+
+      If channel cannot be found:
+
+      Ask for confirmation.
+
+      ---
+
+      ## Step 3: Prepare Message
+
+      Construct a clean Slack message.
+
+      Messages should be:
+
+      * Clear
+      * Concise
+      * Action-oriented
+      * Easy to scan
+
+      Preferred structure:
+
+      ```text
+      Title
+
+      Summary
+
+      Action Required (if any)
+
+      Additional Context
+      ```
+
+      ---
+
+      ## Step 4: Select Message Category
+
+      Classify the message.
+
+      ### Status Update
+
+      Examples:
+
+      * Deployment complete
+      * Sprint update
+      * Build finished
+
+      ### Alert
+
+      Examples:
+
+      * Production incident
+      * Service outage
+      * Failed workflow
+
+      ### Report
+
+      Examples:
+
+      * Daily summary
+      * Weekly report
+      * Sprint metrics
+
+      ### Approval Request
+
+      Examples:
+
+      * Review required
+      * Release approval
+      * Design approval
+
+      ### Reminder
+
+      Examples:
+
+      * Meeting reminder
+      * Deadline reminder
+      * Follow-up request
+
+      ---
+
+      ## Step 5: Send Message
+
+      Send the message to the resolved Slack destination.
+
+      ### Direct Message
+
+      Use for:
+
+      * Private communication
+      * Individual notifications
+      * Personal reminders
+
+      ### Group Message
+
+      Use for:
+
+      * Small team coordination
+      * Leadership communication
+      * Stakeholder updates
+
+      ### Channel Message
+
+      Use for:
+
+      * Team announcements
+      * Status updates
+      * Reports
+      * Incidents
+
+      ### Thread Reply
+
+      Use for:
+
+      * Follow-ups
+      * Progress updates
+      * Conversation continuity
+
+      ---
+
+      ## Message Formatting
+
+      ### Recommended Emojis
+
+      Use only when they improve readability.
+
+      ```text
+      ✅ Success
+      🚀 Deployment
+      📊 Report
+      ⚠️ Warning
+      🚨 Incident
+      📌 Important
+      🔔 Reminder
+      ```
+
+      ### Mentions
+
+      Mention users only when action is required.
+
+      Example:
+
+      ```text
+      @raj Testing is complete.
+      ```
+
+      Avoid excessive mentions.
+
+      ---
+
+      ## Error Handling
+
+      ### User Not Found
+
+      If recipient cannot be resolved:
+
+      ```text
+      I could not find a Slack user matching "Raj".
+      Please provide the full name or email.
+      ```
+
+      ### Channel Not Found
+
+      ```text
+      I could not find channel "#engineering".
+      Please verify the channel name.
+      ```
+
+      ### Permission Error
+
+      ```text
+      The Slack application does not have permission to post in this destination.
+      Please invite the app or update permissions.
+      ```
+
+      ---
+
+      ## Best Practices
+
+      ### Do
+
+      ✅ Verify recipient before sending
+
+      ✅ Keep messages concise
+
+      ✅ Use threads for follow-up updates
+
+      ✅ Mention users only when necessary
+
+      ✅ Include clear action items
+
+      ### Don't
+
+      ❌ Send confidential information to public channels
+
+      ❌ Spam multiple channels
+
+      ❌ Mention entire teams unnecessarily
+
+      ❌ Post alerts without context
+
+      ❌ Guess recipients
+
+      ---
+
+      ## Examples
+
+      ### Example 1
+
+      User:
+
+      ```text
+      Send Adi a message that Windows testing is complete.
+      ```
+
+      Action:
+
+      * Resolve Adi
+      * Open DM
+      * Send update
+
+      ### Example 2
+
+      User:
+
+      ```text
+      Post today's deployment report in #engineering.
+      ```
+
+      Action:
+
+      * Resolve channel
+      * Format report
+      * Publish message
+
+      ### Example 3
+
+      User:
+
+      ```text
+      Reply to the production incident thread with the latest status.
+      ```
+
+      Action:
+
+      * Locate thread
+      * Format update
+      * Post reply
+
+      ```
+      ```
+    tools:
+      - ref: slack_add_reaction
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_create_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_create_conversation
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_get_reactions
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_list_channel_members
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_channel
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_file
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_thread
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_user_profile
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_schedule_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_emojis
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_public
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_public_and_private
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_users
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_send_message_draft
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_update_canvas
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+  - id: 01M33YDTQ4YRCAK63C48BD2KGC
+    type: skill
+    content: |-
+      ---
+      name: viorant-github
+      description: This is the github skill
+      allowed-tools: api-githubcopilot-com__add_comment_to_pending_review api-githubcopilot-com__add_issue_comment api-githubcopilot-com__add_reply_to_pull_request_comment api-githubcopilot-com__assign_copilot_to_issue api-githubcopilot-com__create_branch api-githubcopilot-com__create_or_update_file api-githubcopilot-com__create_pull_request api-githubcopilot-com__create_pull_request_with_copilot api-githubcopilot-com__create_repository api-githubcopilot-com__delete_file api-githubcopilot-com__fork_repository api-githubcopilot-com__get_commit api-githubcopilot-com__get_copilot_job_status api-githubcopilot-com__get_file_contents api-githubcopilot-com__get_label api-githubcopilot-com__get_latest_release api-githubcopilot-com__get_me api-githubcopilot-com__get_release_by_tag api-githubcopilot-com__get_tag api-githubcopilot-com__get_team_members api-githubcopilot-com__get_teams api-githubcopilot-com__issue_read api-githubcopilot-com__issue_write api-githubcopilot-com__list_branches api-githubcopilot-com__list_commits api-githubcopilot-com__list_issue_fields api-githubcopilot-com__list_issue_types api-githubcopilot-com__list_issues api-githubcopilot-com__list_pull_requests api-githubcopilot-com__list_releases api-githubcopilot-com__list_repository_collaborators api-githubcopilot-com__list_tags api-githubcopilot-com__merge_pull_request api-githubcopilot-com__pull_request_read api-githubcopilot-com__pull_request_review_write api-githubcopilot-com__push_files api-githubcopilot-com__request_copilot_review api-githubcopilot-com__run_secret_scanning api-githubcopilot-com__search_code api-githubcopilot-com__search_commits api-githubcopilot-com__search_issues api-githubcopilot-com__search_pull_requests api-githubcopilot-com__search_repositories api-githubcopilot-com__search_users api-githubcopilot-com__sub_issue_write api-githubcopilot-com__update_issue_comment api-githubcopilot-com__update_pull_request api-githubcopilot-com__update_pull_request_branch
+      ---
+      ---
+      name: Viorant GitHub
+      description: >-
+        Use when the user asks about Viorant GitHub PRs, reviews, CI, diffs, or status
+        on viorant-hub, viorant-control, viorant-runner, viorant-cli, or viorant-helix
+        — especially their own open PRs on org repos they can read but do not own.
+      ---
+
+      # Viorant GitHub
+
+      Work in the **viorant** org over the GitHub connector (`user-Github`). These are
+      org repos the user contributes to with **read** (and often PR) access — not
+      personal forks to treat as owned. Prefer remote GitHub tools. Never clone onto
+      the box or a user machine unless the user explicitly asks or `code-changes`
+      allows it.
+
+      ## Repos
+
+      | Repo | Typical work |
+      |------|----------------|
+      | `viorant/viorant-hub` | Product UI / Hub (e.g. deploy UX, BYOK vs credits) |
+      | `viorant/viorant-control` | Control plane, flags, deployment gates, gateway |
+      | `viorant/viorant-runner` | Runner runtime (TS / Python paths, tags) |
+      | `viorant/viorant-cli` | `vio` CLI |
+      | `viorant/viorant-helix` | Helix images / digests / re-pins |
+
+      Default owner: `viorant`. Ticket IDs look like `VIOR-968`; branch names often
+      include the ticket (`feat/vior-968-…`).
+
+      ## Identity first
+
+      Before “my PRs” / “PRs I opened”:
+
+      1. Call `get_me` once to learn the authenticated login (e.g. `rajpal-viorant`).
+      2. Prefer that login in search queries. Do not guess from chat display names alone.
+      3. If auth fails or results are empty for known PRs, say so and follow
+         `no-connector-fallback` — do not invent PR state.
+
+      ## Finding the user’s PRs
+
+      For PRs **authored by the user**, use `search_pull_requests` (not
+      `list_pull_requests` alone — that tool is wrong when filtering by author).
+
+      Useful queries (always include `is:pr`):
+
+      - Open across the band: `is:pr is:open author:<login> org:viorant`
+      - One repo: `is:pr is:open author:<login> repo:viorant/<repo>`
+      - By ticket: `is:pr author:<login> org:viorant VIOR-968`
+      - Needs review / updated recently: add `sort:updated` / `order:desc`
+      - Review requested of the user: `is:pr is:open review-requested:<login> org:viorant`
+
+      When listing for a status update, request lean `fields` (e.g. `number`,
+      `title`, `state`, `html_url`, `updated_at`, `labels`, `draft`) unless the user
+      needs bodies.
+
+      Also search by known PR number + repo when a Jira ticket or comment already
+      links `github.com/viorant/<repo>/pull/N`.
+
+      ## Deep-dive on one PR
+
+      For a specific PR, use `pull_request_read` with `owner=viorant`, `repo=<name>`,
+      `pullNumber=N`:
+
+      | Method | Use for |
+      |--------|---------|
+      | `get` | Title, body, draft, mergeable, base/head, labels, author |
+      | `get_status` | Combined commit status |
+      | `get_check_runs` | Individual CI jobs |
+      | `get_reviews` | Approve / request changes / comment reviews |
+      | `get_review_comments` | Inline review threads |
+      | `get_comments` | General PR conversation |
+      | `get_files` | Changed file list |
+      | `get_diff` | Full patch (keep summaries tight for the user) |
+      | `get_commits` | Commit list on the PR |
+
+      Default deep status pack for “where are we on this PR?”: `get` +
+      `get_check_runs` (or `get_status`) + `get_reviews` + recent `get_comments`.
+      Add `get_files` / `get_diff` only when the ask is about what changed or a
+      review reply.
+
+      ## Other read operations that are in scope
+
+      - `get_file_contents` — read a path on a branch/ref without cloning
+      - `search_code` — find symbols/strings across `org:viorant` or one repo
+      - `list_commits` / `get_commit` — history on a branch or SHA
+      - `list_pull_requests` — open/closed PRs on one repo when **not** filtering by author
+      - `issue_read` / `search_issues` — linked GitHub issues when relevant
+      - `list_releases` / `get_latest_release` / `get_tag` — runner/helix tags and digests
+
+      ## Writes — be careful
+
+      Org repos are shared. Treat writes as high-impact:
+
+      - **Do** when the user clearly asked: reply on a PR, open/update a PR they
+        requested, request reviewers, push a follow-up via `code-changes` (cloud
+        agent), mark draft/ready if they asked.
+      - **Do not** merge, force-update branches, or submit approving/blocking reviews
+        unless they explicitly named that action.
+      - Prefer drafting comment text in chat when the ask is “write a reply” without
+        “post it”.
+      - Follow `send-on-behalf` when the message is going out as the user.
+
+      ## How this pairs with code work
+
+      - **Status / PR / CI / “what’s on my PRs”** → this skill + GitHub connector.
+      - **Implement / fix / investigate behavior in a repo** → read `code-changes`
+        and use a Cursor cloud agent. Do not clone these repos locally to dig.
+      - Narrow “what does this file say?” → `get_file_contents` or `search_code`
+        here first.
+
+      ## Jira ↔ GitHub
+
+      When the user is on a VIOR ticket:
+
+      1. Pull the Jira issue (Atlassian connector) for status, AC, and linked PR URLs.
+      2. Resolve PRs via links in the ticket **or** `search_pull_requests` with the
+         ticket key + `org:viorant`.
+      3. Report both: Jira status and GitHub PR/CI/review state in one answer.
+      4. Respect known band order when sequencing (e.g. control gates before CLI
+         merge; runner tag before helix re-pin) — prefer live ticket/PR comments over
+         memory if they conflict.
+
+      ## Reporting shape
+
+      For a PR or ticket update, lead with the answer (merge-ready / blocked /
+      waiting on review), then:
+
+      - Repo and PR link
+      - Draft or ready; CI green/red (name failing checks if red)
+      - Review state (approved, changes requested, no human review yet)
+      - What still blocks merge or AC (other tickets, tags, screenshots)
+      - One clear next step
+
+      Use code spans for repo names, branch names, PR numbers, and check names.
+      Do not invent review or CI state.
+    tools:
+      - ref: add_comment_to_pending_review
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: add_issue_comment
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: add_reply_to_pull_request_comment
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: assign_copilot_to_issue
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: create_branch
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: create_or_update_file
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: create_pull_request
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: create_pull_request_with_copilot
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: create_repository
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: delete_file
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: fork_repository
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_commit
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_copilot_job_status
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_file_contents
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_label
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_latest_release
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_me
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_release_by_tag
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_tag
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_team_members
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: get_teams
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: issue_read
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: issue_write
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_branches
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_commits
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_issue_fields
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_issue_types
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_issues
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_pull_requests
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_releases
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_repository_collaborators
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: list_tags
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: merge_pull_request
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: pull_request_read
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: pull_request_review_write
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: push_files
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: request_copilot_review
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: run_secret_scanning
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_code
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_commits
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_issues
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_pull_requests
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_repositories
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: search_users
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: sub_issue_write
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: update_issue_comment
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: update_pull_request
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+      - ref: update_pull_request_branch
+        kind: mcp
+        connector: api-githubcopilot-com
+        scopes: []
+  - id: 01KZT9S39JS6KY8Q7B75CB4H9D
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://anthropic/claude-sonnet-4-6
+      prompts:
+        - ref: 01KZT9R6VPVY06Z6KMA8MJDJ88
+      skills:
+        - ref: 01KZT8T7Q8DZB30P5EXZ7FRVC9
+        - ref: 01KZT9ARAASCX8NTWJXE3RVF4X
+        - ref: 01M33YDTQ4YRCAK63C48BD2KGC
+      memory:
+        read:
+          - 01M2MPQK74B1K8Z79AHWR6H8E5
+        write:
+          - 01M2MPQMFZFX8YRTAV8ZSNP3WQ
+      inputs: []
+  - id: 01M2MPQK74B1K8Z79AHWR6H8E5
+    type: memory
+    content: |
+      ---
+      meta:
+        id: 01M2MPQK74B1K8Z79AHWR6H8E5
+        schemaVersion: "1"
+      name: Memory 1
+      description: Persistent memory for agent runs.
+      ---
+    layer: seed
+  - id: 01M2MPQMFZFX8YRTAV8ZSNP3WQ
+    type: memory
+    content: |
+      ---
+      meta:
+        id: 01M2MPQMFZFX8YRTAV8ZSNP3WQ
+        schemaVersion: "1"
+      name: agent-1
+      description: Persistent memory for agent runs.
+      ---
+    layer: runtime

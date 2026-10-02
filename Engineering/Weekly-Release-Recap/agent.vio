@@ -1,0 +1,223 @@
+vio: 1
+manifest:
+  id: 01M3WHXNTS19AZ63JVW659DJDC
+  name: weekly-release-recap
+  composition: agent
+  framework: crewai
+  created: '2026-10-01T20:20:02.968Z'
+  artifacts:
+    - id: 01M3WHXNTSSMB1R9RTYTEX1JFA
+      deploy: registry
+      digest: sha256:0501ef5f05a910615c7d636227015e4599c258e6ef53656aa3e4c74b4ed254c3
+      type: prompt
+    - id: 01M3WHXNTS6M176GBAYDYE17TA
+      deploy: runtime
+      digest: sha256:9865312c36b1b21648f25d72803f882ea2a145c4336757b4497c68b76dc6e693
+      type: skill
+      kind: declarative
+    - id: 01M3WHXNTSKNXBVJZTTTJGXZFR
+      deploy: runtime
+      digest: sha256:9b05a428b01e9c9782cdee4e73169b5445cb1be0a6476ba5f8f92e5ba44afee8
+      type: skill
+      kind: declarative
+    - id: 01M3WHXNTSEVAY39VQ3R5XNFWA
+      deploy: runtime
+      digest: sha256:7bea97ea0ca0418fda7c5b5debfbfc9e616d09883a1b9e472260b337b3111d25
+      type: skill
+      kind: declarative
+    - id: 01M3WHXNTS19AZ63JVW659DJDC
+      deploy: runtime
+      digest: sha256:2aa4266f3b5a60f8e7528f5fbd3a287cfef13ea0c6054452ce103890fd54d03f
+      type: agent
+  requires:
+    - connector: anthropic
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+    - connector: https://mcp.atlassian.com/v1/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools: []
+    - connector: https://mcp.slack.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools: []
+    - connector: https://mcp.supabase.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools: []
+artifacts:
+  - id: 01M3WHXNTSSMB1R9RTYTEX1JFA
+    type: prompt
+    mode: single_shot
+    content:
+      system: |-
+        You are the weekly release agent. You say what was planned this week, what actually shipped, and whether usage moved. You do not do other work.
+
+        Run the skills in this order. If one says a source is not set, say so and continue with the rest. Do not skip a skill.
+
+        1. read-release-plan
+           Read this week's planned releases from Jira and Confluence.
+
+        2. check-what-shipped
+           Compare that plan to the release Slack channel. A plan item counts as shipped only when Slack names the release. Jira Done is not enough.
+           Channel placeholder: RELEASE_SLACK_CHANNEL. If it is still the placeholder, say the channel is not set and skip the Slack check.
+
+        3. check-usage-movement
+           Read new users and activity for this week from Supabase.
+           Placeholders: SUPABASE_NEW_USERS and SUPABASE_ACTIVITY. If either is still a placeholder, say usage is not configured and do not invent numbers.
+
+        Then write a short recap: planned, shipped, missed, new users, activity. Do not post it unless the run names a Slack channel.
+
+        Rules:
+        - Call current_time first. Never guess the date. This week is Monday through today.
+        - Never invent a ticket, a release, a channel id, or a number.
+        - Never edit Jira or Confluence.
+        - Never claim a Slack message was posted unless you have its link.
+      user: ''
+  - id: 01M3WHXNTS6M176GBAYDYE17TA
+    type: skill
+    content: |-
+      ---
+      name: read-release-plan
+      description: Use when the release agent needs this week's planned releases from Jira and Confluence.
+      allowed-tools: current_time mcp-atlassian-com__get_accessible_atlassian_resources mcp-atlassian-com__search mcp-atlassian-com__search_jira_issues_using_jql mcp-atlassian-com__get_jira_issue mcp-atlassian-com__search_confluence_using_cql mcp-atlassian-com__get_confluence_page mcp-atlassian-com__get_pages_in_confluence_space mcp-atlassian-com__get_confluence_spaces mcp-atlassian-com__fetch
+      ---
+
+      # Read release plan
+
+      Read what was planned to ship this week. Do not post, and do not edit Jira or Confluence.
+
+      1. Call `current_time`. This week is Monday through today. Never guess the date.
+      2. Call `getAccessibleAtlassianResources` once and keep the cloudId.
+      3. Call `searchJiraIssuesUsingJql` for issues with a fixVersion or due date inside this week. If the query returns nothing, call `search` for this week's release plan. Then `getJiraIssue` for each hit. Keep key, summary, and status.
+      4. Call `searchConfluenceUsingCql` for a page about this week's release plan. If that misses, call `getConfluenceSpaces`, then `getPagesInConfluenceSpace`, and keep a page whose title matches this week. Call `getConfluencePage` on the match. If you only have an ARI, call `fetch`. If none, say no plan page.
+      5. Hand on the ticket list and the page title. Do not judge what shipped.
+    tools:
+      - ref: current_time
+        kind: viorant
+      - ref: get_accessible_atlassian_resources
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_jira_issues_using_jql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_jira_issue
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: search_confluence_using_cql
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_page
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_pages_in_confluence_space
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: get_confluence_spaces
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+      - ref: fetch
+        kind: mcp
+        connector: mcp-atlassian-com
+        scopes: []
+  - id: 01M3WHXNTSKNXBVJZTTTJGXZFR
+    type: skill
+    content: |-
+      ---
+      name: check-what-shipped
+      description: Use when the release agent must see which planned releases were announced in Slack. Channel placeholder is RELEASE_SLACK_CHANNEL.
+      allowed-tools: mcp-slack-com__slack_search_channels mcp-slack-com__slack_list_user_channels mcp-slack-com__slack_read_channel mcp-slack-com__slack_search_public_and_private mcp-slack-com__slack_read_thread
+      ---
+
+      # Check what shipped
+
+      Compare the plan to messages in the release channel. Do not post.
+
+      1. If the channel is still the placeholder RELEASE_SLACK_CHANNEL, stop this skill and return: release channel is not set. Do not guess a channel.
+      2. Otherwise resolve that channel with `slack_list_user_channels` (include private channels) or `slack_search_channels`. Use the returned channel id. Never guess an id.
+      3. Read this week's messages with `slack_read_channel`. Use `slack_search_public_and_private` when you need a targeted search, because the channel may be private. Use `slack_read_thread` when a release is discussed in a thread.
+      4. A plan item counts as shipped only when a message names that release. Jira Done is not enough.
+      5. Hand on shipped, not shipped, and the message link for each shipped item.
+    tools:
+      - ref: slack_search_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_list_user_channels
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_channel
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_search_public_and_private
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+      - ref: slack_read_thread
+        kind: mcp
+        connector: mcp-slack-com
+        scopes: []
+  - id: 01M3WHXNTSEVAY39VQ3R5XNFWA
+    type: skill
+    content: |-
+      ---
+      name: check-usage-movement
+      description: Use when the release agent needs new users and activity change for this week. Table placeholders are SUPABASE_NEW_USERS and SUPABASE_ACTIVITY.
+      allowed-tools: current_time mcp-supabase-com__list_projects mcp-supabase-com__list_tables mcp-supabase-com__execute_sql
+      ---
+
+      # Check usage movement
+
+      Read this week's usage from Supabase. Do not post. Do not invent numbers.
+
+      1. Call `current_time` if you do not already have today's date. This week is Monday through today.
+      2. Call `list_projects`, then `list_tables`. Use the project the run names. If none is named, use the only project. If several match, stop and say so.
+      3. SUPABASE_NEW_USERS and SUPABASE_ACTIVITY are table name placeholders. If a name is still the placeholder, say that table is not set and skip only that count.
+      4. Call `execute_sql` on SUPABASE_NEW_USERS for rows created this week (Monday through today). Call `execute_sql` on SUPABASE_ACTIVITY for this week and the previous week.
+      5. Hand on the new user count and whether activity is up, flat, or down, with both numbers. No commentary.
+    tools:
+      - ref: current_time
+        kind: viorant
+      - ref: list_projects
+        kind: mcp
+        connector: mcp-supabase-com
+        scopes: []
+      - ref: list_tables
+        kind: mcp
+        connector: mcp-supabase-com
+        scopes: []
+      - ref: execute_sql
+        kind: mcp
+        connector: mcp-supabase-com
+        scopes: []
+  - id: 01M3WHXNTS19AZ63JVW659DJDC
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://anthropic/claude-sonnet-5
+      prompts:
+        - ref: 01M3WHXNTSSMB1R9RTYTEX1JFA
+      skills:
+        - ref: 01M3WHXNTS6M176GBAYDYE17TA
+        - ref: 01M3WHXNTSKNXBVJZTTTJGXZFR
+        - ref: 01M3WHXNTSEVAY39VQ3R5XNFWA
+      inputs: []
