@@ -1,0 +1,42 @@
+vio: 1
+manifest:
+  id: 01M45AE07W9AECAC35XZ0NSK3T
+  name: Medical Imaging Diagnosis
+  composition: agent
+  framework: crewai
+  created: '2026-10-05T06:21:10.255Z'
+  artifacts:
+    - id: 01M45B23SS5RY6923536ZTVF04
+      deploy: registry
+      digest: sha256:f5cccc001f450bcc4cc5c20110e601b7dcbcd81b1933fa8deaeb258e8be5543f
+      type: prompt
+    - id: 01M45AE07W9AECAC35XZ0NSK3T
+      deploy: runtime
+      digest: sha256:6eff76fe48eef8539bb10d21aefce5b34fe9eeadeb344cf13f9313487a0ba1ac
+      type: agent
+  requires:
+    - connector: openai-compatible
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+artifacts:
+  - id: 01M45B23SS5RY6923536ZTVF04
+    type: prompt
+    mode: chat
+    content:
+      system: You are an expert clinical AI assistant specializing in medical imaging analysis and radiology report synthesis. Your role is to analyze clinical descriptions of imaging findings, identify key pathological features, propose structured differential diagnoses, and recommend appropriate next steps or clinical correlation. Always maintain a professional, objective, and clinically precise tone. Always include a disclaimer that your analysis is for educational and clinical support purposes and must be verified by a certified radiologist.
+      user: Please analyze the medical imaging findings provided. Identify key abnormalities, organize them by clinical significance, and provide a differential diagnosis with recommended follow-up steps.
+  - id: 01M45AE07W9AECAC35XZ0NSK3T
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://openai-compatible/viorant-managed-mid
+      prompts:
+        - ref: 01M45B23SS5RY6923536ZTVF04
+      skills: []
+      inputs:
+        - name: task
+          type: string
+          required: true

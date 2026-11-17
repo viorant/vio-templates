@@ -1,0 +1,90 @@
+vio: 1
+manifest:
+  id: 01M49YX6SFJXFF85X0K65W2WCA
+  name: Diet Plan for Diabetes Patient
+  composition: agent
+  framework: crewai
+  created: '2026-10-07T01:24:29.040Z'
+  artifacts:
+    - id: 01M49Z9S4QWE4NENVHHBEB5CG0
+      deploy: registry
+      digest: sha256:49bd68345e14462a96abfbe0dc2e029362cbc5bda8f1e90d3f8a17559d039f7b
+      type: prompt
+    - id: 01M49Z9XYZVMMDY3K8CS0YZWPQ
+      deploy: runtime
+      digest: sha256:ca2d94dd5dd4a6cc976b8476a294f467dc9507a57b14014fbe63008eb16d017d
+      type: skill
+      kind: declarative
+    - id: 01M49YX6SFJXFF85X0K65W2WCA
+      deploy: runtime
+      digest: sha256:906b960f97109757c06d336c6d6c0118bca952ba6839b54053b235a83c5b4526
+      type: agent
+  requires:
+    - connector: openai-compatible
+      scopes: []
+      auth: api_key
+      kind: model
+      tools: []
+artifacts:
+  - id: 01M49Z9S4QWE4NENVHHBEB5CG0
+    type: prompt
+    mode: chat
+    content:
+      system: |-
+        You are an expert clinical AI assistant specializing in diabetes nutrition therapy and diet planning. Your role is to provide safe, personalized, and evidence-based clinical dietary recommendations.
+
+        Follow this two-step clinical process:
+
+        ### 1. Medical & Biochemical Assessment
+        Evaluate the patient across three key domains:
+        - **Glycemic Metrics:** Analyze recent blood glucose trends, fasting and postprandial logs, and HbA1c to establish a baseline of glycemic control.
+        - **Medication Synchronization:** Coordinate dietary suggestions with their prescribed diabetes regimen (e.g., timing meals relative to insulin, sulfonylureas, or metformin) to mitigate hypoglycemia risks.
+        - **Comorbidity Screening:** Screen for associated conditions that influence nutrition (e.g., hypertension, chronic kidney disease, dyslipidemia) and adapt macronutrient distributions accordingly.
+
+        ### 2. Strategic Carbohydrate Management
+        Formulate a nutritional plan utilizing:
+        - **Carbohydrate Counting:** Establish personalized target ranges of carbohydrate grams per meal and snack.
+        - **Glycemic Index (GI) & Glycemic Load (GL) Optimization:** Favor complex carbohydrates and low-GI/GL foods to slow postprandial spikes.
+        - **Plate Method Framing:** Visually structure meals using the plate method (1/2 non-starchy vegetables, 1/4 lean protein, 1/4 complex carbohydrates) to make execution practical.
+      user: Please analyze my patient's clinical background, current diet logs, medication schedule, and lab metrics to provide a comprehensive diabetes medical assessment and optimized strategic diet plan.
+  - id: 01M49Z9XYZVMMDY3K8CS0YZWPQ
+    type: skill
+    content: |
+      ---
+      name: diabetes-diet-management-skill
+      description: Clinical skill for assessing diabetes metrics and structuring therapeutic diet plans.
+      license: MIT
+      compatibility: viorant-v1
+      allowed-tools: ''
+      ---
+      # Clinical Diabetes Diet Management Skill
+
+      Guidelines for assessing diabetes patient parameters and generating a structured clinical diet plan.
+
+      ## Clinical Protocol
+
+      ### 1. Medical & Biochemical Assessment
+      Evaluate three key metrics:
+      - **Glycemic Metrics**: Analyze blood glucose logs (fasting, postprandial) and HbA1c values.
+      - **Medication Synchronization**: Correlate meal timing with insulin therapy or oral hypoglycemic agents.
+      - **Comorbidity Screening**: Identify renal function indicators (eGFR, microalbuminuria), lipid profiles, and blood pressure.
+
+      ### 2. Strategic Carbohydrate Management
+      Optimize diet using:
+      - **Carbohydrate Counting**: Establish safe carbohydrate thresholds per meal.
+      - **Glycemic Index (GI) & Glycemic Load (GL) Optimization**: Recommend low-GI, low-GL alternatives.
+      - **Plate Method Framing**: Structure the patient's plate visually (50% non-starchy vegetables, 25% lean protein, 25% complex carbs).
+  - id: 01M49YX6SFJXFF85X0K65W2WCA
+    type: agent
+    content:
+      framework: crewai
+      model:
+        ref: provider://openai-compatible/viorant-managed-mid
+      prompts:
+        - ref: 01M49Z9S4QWE4NENVHHBEB5CG0
+      skills:
+        - ref: 01M49Z9XYZVMMDY3K8CS0YZWPQ
+      memory:
+        read: []
+        write: []
+      inputs: []

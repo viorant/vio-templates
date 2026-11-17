@@ -180,6 +180,46 @@
       "created": "2026-09-23T00:00:00.000Z",
       "author": "Viorant",
       "sha": "f01e34b32d0639c225907e40458d325c2cb8a8fd9f3035ce28ee5404324edddd"
+    },
+    {
+      "uid": "01M45AE07W9AECAC35XZ0NSK3T",
+      "name": "Diagnostic Medical Imaging",
+      "description": "Analyzes medical imaging findings (X-rays, MRIs, CT scans), identifies key abnormalities, categorizes them by clinical significance, and provides structured differential diagnoses and recommended follow-up steps.",
+      "category": "Healthcare",
+      "directory": "Healthcare/Diagnostic-Medical-Imaging",
+      "created": "2026-10-05T06:21:10.255Z",
+      "author": "Viorant",
+      "sha": "7bd89932f3ac4a6e47234f229c18fc115295e6739e226c84e36d1721a940610b"
+    },
+    {
+      "uid": "01M49YX6SFJXFF85X0K65W2WCA",
+      "name": "Diet Plan for Diabetes Patient",
+      "description": "Evaluates diabetes patient lab metrics, medication regimens, and dietary logs to generate personalized, evidence-based nutrition plans using carbohydrate counting, GI/GL optimization, and the plate method.",
+      "category": "Healthcare",
+      "directory": "Healthcare/Diet-Plan-for-Diabetes-Patient",
+      "created": "2026-10-07T01:24:29.040Z",
+      "author": "Viorant",
+      "sha": "6e413ada5bf2bdef7a4504649a62a4b71a0f167f6e3b202dcc0be573be6172bc"
+    },
+    {
+      "uid": "01M45QCPBXKCJV8KPJNSEWA6KF",
+      "name": "Sleep Deprived Issue",
+      "description": "Tracks sleep architecture, bedtime habits, stress factors, activity levels, and diet via sleep logs or wearables; identifies behavioral \"sleep thieves\" and provides strategic sleep recovery techniques.",
+      "category": "Healthcare",
+      "directory": "Healthcare/Sleep-Deprived-Issue",
+      "created": "2026-10-05T10:14:40.152Z",
+      "author": "Viorant",
+      "sha": "54f411c114630eddfde572c5bff165719913966080710976e3d3218099261541"
+    },
+    {
+      "uid": "01M45T64KNFY5TH9DTJ5N4CQB0",
+      "name": "Stress Management",
+      "description": "Guides clients through a 4-stage clinical wellness pathway for stress — assessment & intake, personalized strategy, execution & action planning, and follow-up & accountability — with red-flag screening and warm handoffs to licensed professionals.",
+      "category": "Healthcare",
+      "directory": "Healthcare/Stress-Management",
+      "created": "2026-10-05T10:45:57.274Z",
+      "author": "Viorant",
+      "sha": "9d71340618e569f3e84730862a7642c14600fe6d9cb757ef05731f2e51987dc4"
     }
   ]
 }
