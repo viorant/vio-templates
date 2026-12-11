@@ -193,8 +193,6 @@ This agent has no memory.
 
 Check these before relying on the agent. They are reported as found in this copy of `agent.vio`, which has not been changed.
 
-- **Skill name typo.** The Slack skill's frontmatter name is `post-stnadu-to-slack`, while the system prompt calls it `post-standup-to-slack`. The agent may not match the step to the skill by name.
-- **"No notes" wording does not match.** `fetch-standup-notes` returns `No notes found for that day.`, but the shape and post skills check for `No notes found for today`. The empty-day path may not be recognized, so check the post on a day with no file.
 - **Calendar is declared but unused.** Google Calendar is in `requires`, and `search_events` is in the shape skill's `allowed-tools`, but no instruction calls it. It still adds an OAuth authorization.
 - **Date cannot be passed.** `fetch-standup-notes` accepts a date named in the run, but the agent declares no inputs and the user prompt is empty, so in practice it always uses today.
 - **Cosmetic.** Each skill carries a duplicated frontmatter block in its body, and the `fetch-standup-notes` description is cut off mid-quote.

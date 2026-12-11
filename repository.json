@@ -2,6 +2,26 @@
   "schema_version": 1,
   "agents": [
     {
+      "uid": "audit-evidence-assistant",
+      "name": "Audit Evidence Coverage Reviewer",
+      "description": "Check whether each control has current, relevant evidence before an audit.",
+      "category": "Compliance",
+      "directory": "Compliance/Audit-Evidence-Coverage-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "994cb24948f12beeebd6a56a887379660e6ee8456b9777dfe05e145beddafc48"
+    },
+    {
+      "uid": "legal-assistant",
+      "name": "Legal Workflow Assistant",
+      "description": "Organize legal intake, summarize agreement terms and prepare materials for review.",
+      "category": "Compliance",
+      "directory": "Compliance/Legal-Workflow-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "81fc079090aaa4d8fa8df5ba0f65f2261b211b54d90ea92e9e5cf74be039f599"
+    },
+    {
       "uid": "regulatory-circular-router",
       "name": "Regulatory Circular Impact Router",
       "description": "Splits a new regulatory circular into obligations, classifies each as binding or directory, and routes them to the internal controls and owners they touch.",
@@ -22,6 +42,16 @@
       "sha": "ad84c2bcdb04d916f6f3d58e0e0b91c901d368307013dc35c067450329158e3c"
     },
     {
+      "uid": "customer-support-assistant",
+      "name": "Customer Support Assistant",
+      "description": "Assess tickets, draft replies and escalations, and convert resolved cases into help articles.",
+      "category": "Customer-Support",
+      "directory": "Customer-Support/Customer-Support-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "323255cf7f805e9137c1c795336f7b731451ed69f1e9419c93c2dafbc611c2ac"
+    },
+    {
       "uid": "farmer-advisory",
       "name": "Multilingual Farmer Advisory",
       "description": "Answers farmers' questions in their own language at spoken length, and escalates the moment a safe answer would need a dose, a vet or a doctor.",
@@ -30,6 +60,246 @@
       "created": "2026-09-23T00:00:00.000Z",
       "author": "Viorant",
       "sha": "3c1c9e20713b3299951fda28fcac76d3c0b1884bdbb798a0d28f0b72d921ec73"
+    },
+    {
+      "uid": "support-repeat-assistant",
+      "name": "Repeat Contact Root Cause Analyst",
+      "description": "Group repeat contacts into likely product, process or documentation causes.",
+      "category": "Customer-Support",
+      "directory": "Customer-Support/Repeat-Contact-Root-Cause-Analyst",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "c512a4127e4c08aa2b5e01acd716a979d7b6ed9e548d9287e6bf740d011efc91"
+    },
+    {
+      "uid": "support-sla-assistant",
+      "name": "Support SLA Breach Reviewer",
+      "description": "Identify support cases that missed or are approaching a documented service deadline.",
+      "category": "Customer-Support",
+      "directory": "Customer-Support/Support-SLA-Breach-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "bb476e4ed18d6ec998269bbfc5b300ebc11b370d53fb2acb31e2686b6c980790"
+    },
+    {
+      "uid": "viorant-digital-photo-album-curator",
+      "name": "Viorant Digital Photo Album Curator",
+      "description": "Organize a personal photo selection into a captioned album outline.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Digital-Photo-Album-Curator",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a0877e04b4bc828d5276f7b9c7cdccfebce895cb10f222474326fa9f8ea9b237"
+    },
+    {
+      "uid": "viorant-errand-batch-planner",
+      "name": "Viorant Errand Batch Planner",
+      "description": "Group errands into a practical sequence using supplied locations and opening hours.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Errand-Batch-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2831e259c5900059b52b8f4a9487914ccf1ebb67370340ba6d2a4e07a5acca2a"
+    },
+    {
+      "uid": "viorant-event-invitation-rsvp-tracker",
+      "name": "Viorant Event Invitation RSVP Tracker",
+      "description": "Turn event replies into a current headcount and outstanding RSVP list.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Event-Invitation-RSVP-Tracker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "35f2ad4522902a7bd0eb2c507583e1f0e784d7b3630791444a71296f9222f200"
+    },
+    {
+      "uid": "viorant-family-recipe-card-formatter",
+      "name": "Viorant Family Recipe Card Formatter",
+      "description": "Convert informal recipe notes into a structured recipe card.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Family-Recipe-Card-Formatter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "13fba51287218b8a9ad36b95f6bc870fb5214bdf3af412329f6470dc3685c5c0"
+    },
+    {
+      "uid": "viorant-gift-occasion-shortlister",
+      "name": "Viorant Gift Occasion Shortlister",
+      "description": "Suggest gift ideas from recipient preferences, budget and delivery constraints.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Gift-Occasion-Shortlister",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "11fa1d821c272a75a558f80a6c1b4c7de6f2c0218871279b787175e9a998327f"
+    },
+    {
+      "uid": "viorant-home-document-finder-index",
+      "name": "Viorant Home Document Finder Index",
+      "description": "Create a retrieval index for household documents and where they are stored.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Home-Document-Finder-Index",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2d83ddd0c8af18f664a3de9dd4c6f2bcef6b9e5543ef7cd82df4033eb3aa0560"
+    },
+    {
+      "uid": "viorant-home-donation-sorter",
+      "name": "Viorant Home Donation Sorter",
+      "description": "Group household items into donation batches using recipient acceptance rules.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Home-Donation-Sorter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cce74b2f642b514d1ea5cd814c3f3df3842e1fa3d666b96e90f3bd8d53334fc7"
+    },
+    {
+      "uid": "viorant-house-guest-welcome-note",
+      "name": "Viorant House Guest Welcome Note",
+      "description": "Draft a home welcome note for guests using the host’s supplied instructions.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/House-Guest-Welcome-Note",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e74c6d3a925cbd09074f9b5187474be981a7446a9b55039ad9ccead3bc4e8ee4"
+    },
+    {
+      "uid": "viorant-household-inventory-indexer",
+      "name": "Viorant Household Inventory Indexer",
+      "description": "Organize possessions into a searchable room-by-room household inventory.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Household-Inventory-Indexer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ac9c1b2770c7d1371db085092314de2005ca67b1ad8c00ea6c9c09188b5aa46b"
+    },
+    {
+      "uid": "viorant-household-maintenance-calendar",
+      "name": "Viorant Household Maintenance Calendar",
+      "description": "Turn appliance and household maintenance intervals into a dated checklist.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Household-Maintenance-Calendar",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "d52c65f9e9df85e6e8e215ee94ac4e36c53b056c3e2809cad662336d07d35b13"
+    },
+    {
+      "uid": "viorant-household-subscription-review",
+      "name": "Viorant Household Subscription Review",
+      "description": "Summarize subscription usage and upcoming renewals against the user’s priorities.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Household-Subscription-Review",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2e3ba5a142782532eb2d4462afeeaed344b83c29d3ba1d364603191ab88768a3"
+    },
+    {
+      "uid": "viorant-laundry-care-sorter",
+      "name": "Viorant Laundry Care Sorter",
+      "description": "Sort garments into laundry loads using their supplied care labels.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Laundry-Care-Sorter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ed3414f899f149606396dd02ea7a390ce2314a2c8624e86355ab43b8458cc235"
+    },
+    {
+      "uid": "viorant-library-loans-organizer",
+      "name": "Viorant Library Loans Organizer",
+      "description": "Organize library loans by due date, renewability and return location.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Library-Loans-Organizer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "82ac4f3d5d7a732dee737307ee322c81d9bc3e1de2b02a82126080c52d84f8e6"
+    },
+    {
+      "uid": "viorant-moving-box-label-planner",
+      "name": "Viorant Moving Box Label Planner",
+      "description": "Plan numbered moving-box labels and a matching unpacking index.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Moving-Box-Label-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a239a71c655fd809ead9db120e48b2253755daf3c002ecce896944484a018b14"
+    },
+    {
+      "uid": "viorant-pantry-meal-planner",
+      "name": "Viorant Pantry Meal Planner",
+      "description": "Plan meals around ingredients already on hand and the time available.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Pantry-Meal-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "d0e68d6f834ecd9d251a332b9ecc5462a5f3fec9300fb342916297b834a0c16f"
+    },
+    {
+      "uid": "viorant-personal-wardrobe-outfit-planner",
+      "name": "Viorant Personal Wardrobe Outfit Planner",
+      "description": "Build outfits for specified occasions using items already owned.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Personal-Wardrobe-Outfit-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "13c3e64311b6b983cf10cd46e77ade6bd2c28139022ed5942759fefaf6dec233"
+    },
+    {
+      "uid": "viorant-return-window-organizer",
+      "name": "Viorant Return Window Organizer",
+      "description": "Extract return deadlines and required steps from purchase and policy records.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Return-Window-Organizer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "bd38eaa3e393eb4e5a9682a6a4c37338eec628e208c401b9b2db03ab8d3a61be"
+    },
+    {
+      "uid": "viorant-trip-packing-checklist",
+      "name": "Viorant Trip Packing Checklist",
+      "description": "Create a packing checklist for the itinerary, activities and luggage limits supplied.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Trip-Packing-Checklist",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e2adb08166cc4d2c0d6950ada83764e02645fffa6fc300f913e36ddf4d2ca574"
+    },
+    {
+      "uid": "viorant-utility-move-checklist",
+      "name": "Viorant Utility Move Checklist",
+      "description": "Organize household utility transfer steps and target dates for a move.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Utility-Move-Checklist",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "91ad79b2f6cb9e829f763e979fe18a2eea176312c54f4efb74b4a2396f709146"
+    },
+    {
+      "uid": "viorant-weekend-reading-selector",
+      "name": "Viorant Weekend Reading Selector",
+      "description": "Pick a personal reading shortlist from an existing queue and available time.",
+      "category": "Daily-Life",
+      "directory": "Daily-Life/Weekend-Reading-Selector",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "af5dc0c7b796e1acad05699387c58a244fc608474b4076005a16666bb1c248d7"
+    },
+    {
+      "uid": "education-assistant",
+      "name": "Learning Assistant",
+      "description": "Explain concepts and prepare practice materials at the learner's level.",
+      "category": "Education",
+      "directory": "Education/Learning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9b359be733fb04739435eae677bbaa2649925539287e738670ffda95535dfc0c"
+    },
+    {
+      "uid": "code-review-assistant",
+      "name": "Code Review Assistant",
+      "description": "Review code changes and architecture for defects, maintainability, and design trade-offs.",
+      "category": "Engineering",
+      "directory": "Engineering/Code-Review-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "dfd2c0557732ea37f6f678fc7bb7cd44528895de3d8a2e85d2a65ffdac7ed5d5"
     },
     {
       "uid": "01M2PE8CA5MV219XCSYRTZWCA0",
@@ -42,6 +312,16 @@
       "sha": "65479da9feaee89d63f397e1ca94d36ad95e9a1ea937bc4b403e45aa8659ba27"
     },
     {
+      "uid": "viorant-data-pipeline-health-reviewer",
+      "name": "Viorant Data Pipeline Health Reviewer",
+      "description": "Review pipeline run evidence for freshness, quality failures and downstream impact.",
+      "category": "Engineering",
+      "directory": "Engineering/Data-Pipeline-Health-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "843c66c8b4830b2ce32d782f5e8e7eb946a747fe3515e3002289135ec92dd3b3"
+    },
+    {
       "uid": "01KZT9S39JS6KY8Q7B75CB4H9D",
       "name": "Day Work Plan",
       "description": "Builds Rajpal's daily work update for the previous working day from Jira, Confluence, Slack and GitHub, and posts it to Slack.",
@@ -49,7 +329,67 @@
       "directory": "Engineering/Day-Work-Plan",
       "created": "2026-10-01T19:16:26.710Z",
       "author": "Viorant",
-      "sha": "110c91225d58d6597691a4bb351db031be66e2f7f334bbf2d80b4169b360db7f"
+      "sha": "bb59639ed894cdf6cda562609faa4ac03b473ea8f005f3c56cd4ef4e2ddf79a5"
+    },
+    {
+      "uid": "dependency-upgrade-assistant",
+      "name": "Dependency Upgrade Impact Reviewer",
+      "description": "Turn dependency release notes and pinned versions into a migration impact review.",
+      "category": "Engineering",
+      "directory": "Engineering/Dependency-Upgrade-Impact-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "0c961066764e1e8b503b5c5eee5aa8899e16122bee61abb5b2fb54f74999161b"
+    },
+    {
+      "uid": "devops-assistant",
+      "name": "Deployment Reliability Assistant",
+      "description": "Interpret deployment records, review operational incidents and audit delivery practices.",
+      "category": "Engineering",
+      "directory": "Engineering/Deployment-Reliability-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "d09bb7b555771825f16a1a07e620ad3f84f08bb167aa850a343052680ed309b4"
+    },
+    {
+      "uid": "incident-timeline-assistant",
+      "name": "Incident Timeline Reconstructor",
+      "description": "Build an evidence-linked incident timeline from issue records and operational logs.",
+      "category": "Engineering",
+      "directory": "Engineering/Incident-Timeline-Reconstructor",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "25f144494e3da69767f6dd19c1e468a51730bb3fa7d89a0c558d4666ed5339d2"
+    },
+    {
+      "uid": "qa-assistant",
+      "name": "Quality Assurance Planning Assistant",
+      "description": "Draft test plans and clear reports for functional defects.",
+      "category": "Engineering",
+      "directory": "Engineering/Quality-Assurance-Planning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "911e7f023e179f1ee08e8b6dc961f2f7d79902168528f3c81811be8d1148fdfe"
+    },
+    {
+      "uid": "viorant-rag-evaluation-and-retrieval-reviewer",
+      "name": "Viorant RAG Evaluation and Retrieval Reviewer",
+      "description": "Diagnose retrieval and citation failures using supplied RAG evaluation traces.",
+      "category": "Engineering",
+      "directory": "Engineering/RAG-Evaluation-and-Retrieval-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "09d31800d9151394c521b12e4c782e5018ec9496e19372b028530f3115596919"
+    },
+    {
+      "uid": "release-evidence-assistant",
+      "name": "Release Evidence Gate",
+      "description": "Assemble a release decision from pull requests, acceptance checks and unresolved blockers.",
+      "category": "Engineering",
+      "directory": "Engineering/Release-Evidence-Gate",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "26aab641aeebdafd506ade23ee2704b04d81f61a3da6a3a9189736afc68fb99f"
     },
     {
       "uid": "01M3BN48AT92WH6C7RTR5EC3Y5",
@@ -59,7 +399,17 @@
       "directory": "Engineering/Slack-Engineering-Summary",
       "created": "2026-10-01T19:19:43.328Z",
       "author": "Viorant",
-      "sha": "874bf7d76a8204fd4ce6693ece83177cef8fb8e5ecaff8474e3ecd7c33819cde"
+      "sha": "15efc0a98f5b777876ca94c6d0bf6945d102f2c777b548821be4601610a9b0eb"
+    },
+    {
+      "uid": "engineering-assistant",
+      "name": "Software Engineering Assistant",
+      "description": "Prepare engineering plans, reviews, incident summaries and technical documentation.",
+      "category": "Engineering",
+      "directory": "Engineering/Software-Engineering-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "3b27ec632ff091647d6c62a5567d0d1fa515b6211f83f5175029ae9d953fb09d"
     },
     {
       "uid": "01M3WGPGRC4DC96AG092MFN8DQ",
@@ -69,7 +419,17 @@
       "directory": "Engineering/Standup-Updates",
       "created": "2026-10-01T20:04:35.795Z",
       "author": "Viorant",
-      "sha": "3c2630f295841be4120a5dcd7b17610b3a9502427797b253835e0209105afd94"
+      "sha": "54ea015aaeca44a6378b6e74409436e9b5b1126f4439ac450f8f18c8dbb5b49e"
+    },
+    {
+      "uid": "viorant-technical-documentation-release-reviewer",
+      "name": "Viorant Technical Documentation Release Reviewer",
+      "description": "Check a technical draft against source evidence and prepare a publish-readiness decision.",
+      "category": "Engineering",
+      "directory": "Engineering/Technical-Documentation-Release-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e5bbbf5bee4cd27879383b8aeb0fb5917c959d2eea023f6fb5dc99efccacd5d5"
     },
     {
       "uid": "01M3WHXNTS19AZ63JVW659DJDC",
@@ -80,6 +440,26 @@
       "created": "2026-10-01T20:20:02.968Z",
       "author": "Viorant",
       "sha": "f8cd37b18f76497d5394de15ed91ae23e9cf81a30e84d2210e02c2e86aff469d"
+    },
+    {
+      "uid": "finance-assistant",
+      "name": "Accounting Workflow Assistant",
+      "description": "Prepare accounting drafts and check financial records for discrepancies.",
+      "category": "Finance",
+      "directory": "Finance/Accounting-Workflow-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "5dc2e1cdcd0c6ee25ea99a95b09aa67c13d1d4e481b734fdad58fdcda61301aa"
+    },
+    {
+      "uid": "billing-discrepancy-assistant",
+      "name": "Billing Discrepancy Investigator",
+      "description": "Compare billed amounts with contract terms and isolate the cause of discrepancies.",
+      "category": "Finance",
+      "directory": "Finance/Billing-Discrepancy-Investigator",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4fadf68122cc16c59e03224cdf6e674636fd3296891e25fbaa1417bd2d3ca6cc"
     },
     {
       "uid": "covenant-breach-monitor",
@@ -102,6 +482,16 @@
       "sha": "68c38f049aa6d3cd6408c7125cf550917ce6a2e443f24c4f0c5b7afe94721cbb"
     },
     {
+      "uid": "receivables-aging-assistant",
+      "name": "Receivables Aging Reviewer",
+      "description": "Build an as-of receivables aging table and prioritize overdue accounts for review.",
+      "category": "Finance",
+      "directory": "Finance/Receivables-Aging-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "423e2747b1332ace9952e23614267e8ac12dade3d5bec50c583ec16ef45b058b"
+    },
+    {
       "uid": "care-gap-outreach",
       "name": "Care-Gap Outreach Prioritiser",
       "description": "Ranks a member's open care gaps into a call list with a compliant outreach script, or escalates clinically with no script.",
@@ -110,76 +500,6 @@
       "created": "2026-09-23T00:00:00.000Z",
       "author": "Viorant",
       "sha": "ad5b6d71c7722f0c83180007aaaedd07aed87bf63e25a9d12450c416d26048fb"
-    },
-    {
-      "uid": "01KX5V3S86APTKRXSWFQEP9PGF",
-      "name": "Blog Post Generator",
-      "description": "Turns a blog brief into a publish-ready SEO article through five stages: draft, E-E-A-T enhancement, fact-check, final edit and SEO packaging.",
-      "category": "Marketing",
-      "directory": "Marketing/Blog-Post-Generator",
-      "created": "2026-09-30T01:13:24.876Z",
-      "author": "Viorant",
-      "sha": "66b3e5477711706304ef57bc514cede152e7b3b36567d7e2407e9dd423ff7422"
-    },
-    {
-      "uid": "industrial-anomaly-triage",
-      "name": "Industrial Anomaly Triage",
-      "description": "Takes one plant anomaly and returns a severity call with its reasoning plus a maintenance work order a planner can schedule without follow-up.",
-      "category": "Operations",
-      "directory": "Operations/Industrial-Anomaly-Triage",
-      "created": "2026-09-23T00:00:00.000Z",
-      "author": "Viorant",
-      "sha": "81310f5fb4a3f19f671947d007e2ab632df7ca1de21bfc83750dd6eb71798be9"
-    },
-    {
-      "uid": "01M3VC79TC9A2B4GHCDXH23J4T",
-      "name": "Granola to Notion Agent",
-      "description": "Copies new Granola meeting transcripts into a Notion database, using memory of synced meeting IDs to avoid duplicates.",
-      "category": "Productivity",
-      "directory": "Productivity/Granola-to-Notion-Agent-Bishal",
-      "created": "2026-10-01T10:12:02.836Z",
-      "author": "Viorant",
-      "sha": "14c24994d6e1adcb35a88eddd03b634dbcc3ed98fc2ff7ba922518edd512216b"
-    },
-    {
-      "uid": "survey-quality-screen",
-      "name": "Survey Response Quality Screen",
-      "description": "Screens one survey response as keep, flag or remove, naming the check that fired and quoting evidence from the response.",
-      "category": "Research",
-      "directory": "Research/Survey-Response-Quality-Screen",
-      "created": "2026-09-23T00:00:00.000Z",
-      "author": "Viorant",
-      "sha": "710af25ef01a22cfa2c6d20c3d5b448dc38b6d300b4c8277c203790087657f28"
-    },
-    {
-      "uid": "01M3SGQEAX6444N9ZPMMQEBFBT",
-      "name": "Lead Scraper",
-      "description": "Turns a plain request such as restaurants in Pune into an Apify scrape, removes duplicates and saves structured lead records to Notion.",
-      "category": "Sales",
-      "directory": "Sales/Lead-Scraper",
-      "created": "2026-10-01T19:18:10.463Z",
-      "author": "Viorant",
-      "sha": "b2891d81ecab9155590081014f03a03b3830a97cb90fe8c7a888f419cf39a9c8"
-    },
-    {
-      "uid": "rfp-compliance-matrix",
-      "name": "RFP Compliance Matrix",
-      "description": "Turns a tender and a capability pack into a cited compliance matrix and an honest bid or no-bid call, with gating requirements surfaced first.",
-      "category": "Sales",
-      "directory": "Sales/RFP-Compliance-Matrix",
-      "created": "2026-09-23T00:00:00.000Z",
-      "author": "Viorant",
-      "sha": "01b3737ef8b6c2f85301cb6cd41983c4952278e6eff5cd90d2690f233eab8b9a"
-    },
-    {
-      "uid": "appsec-finding-triage",
-      "name": "Application Security Finding Triage",
-      "description": "Triages one raw security finding: scope gate, exploitability-weighted severity, developer confirmation path, named fix and detection note, with secrets and personal data redacted.",
-      "category": "Security",
-      "directory": "Security/Application-Security-Finding-Triage",
-      "created": "2026-09-23T00:00:00.000Z",
-      "author": "Viorant",
-      "sha": "f01e34b32d0639c225907e40458d325c2cb8a8fd9f3035ce28ee5404324edddd"
     },
     {
       "uid": "01M45AE07W9AECAC35XZ0NSK3T",
@@ -220,6 +540,1066 @@
       "created": "2026-10-05T10:45:57.274Z",
       "author": "Viorant",
       "sha": "9d71340618e569f3e84730862a7642c14600fe6d9cb757ef05731f2e51987dc4"
+    },
+    {
+      "uid": "human-resources-assistant",
+      "name": "People Operations Assistant",
+      "description": "Draft people operations materials and summarize supplied workforce data for review.",
+      "category": "Human-Resources",
+      "directory": "Human-Resources/People-Operations-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "064740083f0c670db67c54bf1cc1fec5abf19afd79f62e43fae721b62461eca8"
+    },
+    {
+      "uid": "recruiting-assistant",
+      "name": "Recruiting Workflow Assistant",
+      "description": "Prepare structured interviews and summarize candidate evidence against job requirements.",
+      "category": "Human-Resources",
+      "directory": "Human-Resources/Recruiting-Workflow-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ad41f4bafc7c7ce9fb818f482dd4058183f806d4ee114ec00400c2db1026535d"
+    },
+    {
+      "uid": "01KX5V3S86APTKRXSWFQEP9PGF",
+      "name": "Blog Post Generator",
+      "description": "Turns a blog brief into a publish-ready SEO article through five stages: draft, E-E-A-T enhancement, fact-check, final edit and SEO packaging.",
+      "category": "Marketing",
+      "directory": "Marketing/Blog-Post-Generator",
+      "created": "2026-09-30T01:13:24.876Z",
+      "author": "Viorant",
+      "sha": "66b3e5477711706304ef57bc514cede152e7b3b36567d7e2407e9dd423ff7422"
+    },
+    {
+      "uid": "community-assistant",
+      "name": "Community Management Assistant",
+      "description": "Plan community engagement and prepare consistent moderation responses.",
+      "category": "Marketing",
+      "directory": "Marketing/Community-Management-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "18dd748560fc1139533800c872422956bead33b6ed6c3aceebc30d6607a4d090"
+    },
+    {
+      "uid": "content-creation-assistant",
+      "name": "Content Creation Assistant",
+      "description": "Develop long-form content and adapt it to different publishing formats.",
+      "category": "Marketing",
+      "directory": "Marketing/Content-Creation-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f8a2ac7bf5cef7630192348af6e1c2419a3fd2198e908144f7dbe670f20e51dd"
+    },
+    {
+      "uid": "copywriting-assistant",
+      "name": "Conversion Copywriting Assistant",
+      "description": "Draft landing page and advertising copy for a defined audience and offer.",
+      "category": "Marketing",
+      "directory": "Marketing/Conversion-Copywriting-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "eb2f685b48e5ac5bb3bc99a2d2bf996bab5bdceedb0773c410465dce405f1f52"
+    },
+    {
+      "uid": "experiment-readout-assistant",
+      "name": "Experiment Readout Reviewer",
+      "description": "Check whether an experiment's evidence supports shipping, iterating or stopping.",
+      "category": "Marketing",
+      "directory": "Marketing/Experiment-Readout-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f6a6cf0ea5e3d16e7703bbb2b5c28269ca3b03c3017e6f731b23a3bb32060daf"
+    },
+    {
+      "uid": "growth-assistant",
+      "name": "Growth Experiment Assistant",
+      "description": "Plan growth experiments and diagnose conversion funnel changes.",
+      "category": "Marketing",
+      "directory": "Marketing/Growth-Experiment-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "22e26b8dd76b729dd8a4e17e7ad386fdc73db292028b35531a0948acdb88c4a5"
+    },
+    {
+      "uid": "localization-qa-assistant",
+      "name": "Localization Release Reviewer",
+      "description": "Catch meaning, terminology and formatting problems before localized content ships.",
+      "category": "Marketing",
+      "directory": "Marketing/Localization-Release-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "683bac7fce504e6a8abf4d85bc5228c03ed3c0a79fb6bf8277d63d104fa38fcd"
+    },
+    {
+      "uid": "marketing-assistant",
+      "name": "Marketing Strategy Assistant",
+      "description": "Prepare campaigns, draft copy and analyze marketing performance from supplied evidence.",
+      "category": "Marketing",
+      "directory": "Marketing/Marketing-Strategy-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ba455972557941f6c30d471aacc824e0558503f5ca7c560e4b8c48592b6ff7ad"
+    },
+    {
+      "uid": "seo-assistant",
+      "name": "Search Content Assistant",
+      "description": "Plan keyword coverage and draft search-oriented content from supplied research.",
+      "category": "Marketing",
+      "directory": "Marketing/Search-Content-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "6790c3a19f432783b639902a30fa3f41bbeb4d837bf1775de81203d1670e179e"
+    },
+    {
+      "uid": "social-media-assistant",
+      "name": "Social Content Planning Assistant",
+      "description": "Draft social content and prepare a publishing calendar for review.",
+      "category": "Marketing",
+      "directory": "Marketing/Social-Content-Planning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "7e97189ea7c1645f5ec8041e2a8151ffc949f4ac216d62546f5f3abd68b05756"
+    },
+    {
+      "uid": "operations-assistant",
+      "name": "Business Operations Assistant",
+      "description": "Plan operational changes, document processes and prepare status and vendor reviews.",
+      "category": "Operations",
+      "directory": "Operations/Business-Operations-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cdfa988952c36f69ad26f3902a2bf1ec382a8d990657edb2419856956ff0603e"
+    },
+    {
+      "uid": "viorant-conference-operations-desk",
+      "name": "Viorant Conference Operations Desk",
+      "description": "Prepare a conference readiness review across tracks, speakers, venue capacity and sponsor commitments.",
+      "category": "Operations",
+      "directory": "Operations/Conference-Operations-Desk",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "6c1caa7bb4f3f8d9bb3ee2b05dd927e258cee89611d6fe77c3a0527db2055417"
+    },
+    {
+      "uid": "renewal-calendar-assistant",
+      "name": "Contract Renewal Calendar Builder",
+      "description": "Extract notice and renewal deadlines from executed agreements into a reviewable calendar.",
+      "category": "Operations",
+      "directory": "Operations/Contract-Renewal-Calendar-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9509e037ba682370cb2868aa1c8736bb663d47a6c449409ee4d4b8a65755272e"
+    },
+    {
+      "uid": "industrial-anomaly-triage",
+      "name": "Industrial Anomaly Triage",
+      "description": "Takes one plant anomaly and returns a severity call with its reasoning plus a maintenance work order a planner can schedule without follow-up.",
+      "category": "Operations",
+      "directory": "Operations/Industrial-Anomaly-Triage",
+      "created": "2026-09-23T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "81310f5fb4a3f19f671947d007e2ab632df7ca1de21bfc83750dd6eb71798be9"
+    },
+    {
+      "uid": "project-planning-assistant",
+      "name": "Project Planning Assistant",
+      "description": "Break projects into deliverables and make dependencies and risks visible.",
+      "category": "Operations",
+      "directory": "Operations/Project-Planning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4ceaf98a25b46f523dd29c96af617b7768e793e3e77d30714b9bdce894bb323d"
+    },
+    {
+      "uid": "startup-advisor-assistant",
+      "name": "Startup Analysis Assistant",
+      "description": "Analyze company metrics and market evidence to inform founder decisions.",
+      "category": "Operations",
+      "directory": "Operations/Startup-Analysis-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a4706aeb73d8558f64f632099fe73c37c2216925ec78e585f9a0e9b01ae27500"
+    },
+    {
+      "uid": "accessibility-handoff-assistant",
+      "name": "Accessibility Handoff Checker",
+      "description": "Turn a design and acceptance criteria into an implementation-ready accessibility checklist.",
+      "category": "Product",
+      "directory": "Product/Accessibility-Handoff-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "df3bc3991b1d5a9011d329f24af9578bb67d31e668590aaadd6215dcff9cd573"
+    },
+    {
+      "uid": "event-taxonomy-assistant",
+      "name": "Analytics Event Contract Reviewer",
+      "description": "Review proposed tracking events for coverage, naming and unnecessary data collection.",
+      "category": "Product",
+      "directory": "Product/Analytics-Event-Contract-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "731130628255ee2be13fbf1d73a0ec6e500a6a3b2a2ce6828dd0c4d246c7a7be"
+    },
+    {
+      "uid": "ideation-assistant",
+      "name": "Ideation Assistant",
+      "description": "Generate options for a problem and compare them against explicit criteria.",
+      "category": "Product",
+      "directory": "Product/Ideation-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "1ce2fec2115ac08affdbd59d86e7892043a6bd800add0b0862087d4309bb94f4"
+    },
+    {
+      "uid": "design-assistant",
+      "name": "Product Design Assistant",
+      "description": "Review product designs, develop design system guidance and prepare developer handoffs.",
+      "category": "Product",
+      "directory": "Product/Product-Design-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "7ffa64d1067d14e3ccf3e9b22035ec200b1303f3704fcdc15d5f486d9bba55d5"
+    },
+    {
+      "uid": "product-management-assistant",
+      "name": "Product Planning Assistant",
+      "description": "Draft product specs, prioritize roadmaps and synthesize research and metrics.",
+      "category": "Product",
+      "directory": "Product/Product-Planning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a8b958090a76ceae68977f3045b970a5b374b374b55c55fe5c6267045e0e6c23"
+    },
+    {
+      "uid": "trial-activation-assistant",
+      "name": "Trial Activation Drop-off Analyst",
+      "description": "Find where trial users stall and identify evidence-backed onboarding experiments.",
+      "category": "Product",
+      "directory": "Product/Trial-Activation-Drop-off-Analyst",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "213e7a347a55dd788a75dedece19c8753920966252a5e91e2957176c5b14b901"
+    },
+    {
+      "uid": "personal-assistant-assistant",
+      "name": "Daily Planning Assistant",
+      "description": "Organize tasks into a practical daily schedule and review unfinished work.",
+      "category": "Productivity",
+      "directory": "Productivity/Daily-Planning-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "70e5d72b4feaf760ec8af58ce29a63f19cee4504b6b94899c5c002bc24a9b465"
+    },
+    {
+      "uid": "01M3VC79TC9A2B4GHCDXH23J4T",
+      "name": "Granola to Notion Agent",
+      "description": "Copies new Granola meeting transcripts into a Notion database, using memory of synced meeting IDs to avoid duplicates.",
+      "category": "Productivity",
+      "directory": "Productivity/Granola-to-Notion-Agent-Bishal",
+      "created": "2026-10-01T10:12:02.836Z",
+      "author": "Viorant",
+      "sha": "14c24994d6e1adcb35a88eddd03b634dbcc3ed98fc2ff7ba922518edd512216b"
+    },
+    {
+      "uid": "viorant-inbox-and-calendar-triage-desk",
+      "name": "Viorant Inbox and Calendar Triage Desk",
+      "description": "Triage supplied inbox threads and calendar entries into drafts, scheduling options and follow-ups.",
+      "category": "Productivity",
+      "directory": "Productivity/Inbox-and-Calendar-Triage-Desk",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e4437e018a06d4aa3d61b9c1c3a1f3432cf032fe6a633baba4be7eed3982362c"
+    },
+    {
+      "uid": "viorant-meeting-briefing-desk",
+      "name": "Viorant Meeting Briefing Desk",
+      "description": "Build a short pre-meeting brief from the agenda, attendee roles and previous decisions.",
+      "category": "Productivity",
+      "directory": "Productivity/Meeting-Briefing-Desk",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "8b5499cbae3c9795a7262c0c021e8028c41c7265f9e525931862282bf9284532"
+    },
+    {
+      "uid": "meeting-decisions-assistant",
+      "name": "Meeting Decision and Action Extractor",
+      "description": "Turn a meeting transcript into a decision log and action register with traceable evidence.",
+      "category": "Productivity",
+      "directory": "Productivity/Meeting-Decision-and-Action-Extractor",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "7457695cfa56385825ace6884ca3e438f1523238a47febe5b3ddf5c7b2663623"
+    },
+    {
+      "uid": "writing-assistant",
+      "name": "Writing and Editing Assistant",
+      "description": "Draft and revise prose for a specified audience, purpose and format.",
+      "category": "Productivity",
+      "directory": "Productivity/Writing-and-Editing-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ae325e4d96907ee4d9fc2dc17fa3958efcd5b6df88f498a7f92fb0c9815abb54"
+    },
+    {
+      "uid": "data-assistant",
+      "name": "Data Analysis Assistant",
+      "description": "Investigate supplied datasets and schemas, design read-only queries, and prepare visual reports.",
+      "category": "Research",
+      "directory": "Research/Data-Analysis-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "293e80ad664f927568b6c427bc467273e79a4f2ee664d25363d3c06c8a8ef6d2"
+    },
+    {
+      "uid": "viorant-mathematical-proof-review-studio",
+      "name": "Viorant Mathematical Proof Review Studio",
+      "description": "Review proof attempts for hidden assumptions, unsupported steps and counterexamples.",
+      "category": "Research",
+      "directory": "Research/Mathematical-Proof-Review-Studio",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e96b37168ea62ce9d8dfd304299a44f0944c1d4ab16be8fe8088743cad6e5122"
+    },
+    {
+      "uid": "metric-reconciliation-assistant",
+      "name": "Metric Definition Reconciler",
+      "description": "Explain why dashboards disagree by comparing definitions and source evidence.",
+      "category": "Research",
+      "directory": "Research/Metric-Definition-Reconciler",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "108bcca93a563122d7ab36786580f3cc375822fad205b923780db1e81a82d0d5"
+    },
+    {
+      "uid": "viorant-model-evaluation-desk",
+      "name": "Viorant Model Evaluation Desk",
+      "description": "Design model comparisons and turn supplied benchmark results into a decision memo.",
+      "category": "Research",
+      "directory": "Research/Model-Evaluation-Desk",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "d89a05f9ae37d80fa72f8262d628bd5f46a2c08ff250f44efe0adc57f77a401d"
+    },
+    {
+      "uid": "research-assistant",
+      "name": "Research Synthesis Assistant",
+      "description": "Synthesize supplied research and assess the strength of supporting sources.",
+      "category": "Research",
+      "directory": "Research/Research-Synthesis-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f76eb4748be9186fe1e4b4ce0b20cb48e135e9fa353595c1b9c69c2e54dac236"
+    },
+    {
+      "uid": "survey-quality-screen",
+      "name": "Survey Response Quality Screen",
+      "description": "Screens one survey response as keep, flag or remove, naming the check that fired and quoting evidence from the response.",
+      "category": "Research",
+      "directory": "Research/Survey-Response-Quality-Screen",
+      "created": "2026-09-23T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "710af25ef01a22cfa2c6d20c3d5b448dc38b6d300b4c8277c203790087657f28"
+    },
+    {
+      "uid": "deal-handoff-assistant",
+      "name": "Closed-Won Handoff Reviewer",
+      "description": "Turn deal evidence into an implementation handoff with owners and unresolved promises.",
+      "category": "Sales",
+      "directory": "Sales/Closed-Won-Handoff-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "aae79f573747767571ae8a96bfdb10a2a09db6fc3040bc2ba9b5700a5af209fd"
+    },
+    {
+      "uid": "deal-slippage-assistant",
+      "name": "Deal Slippage Investigator",
+      "description": "Explain movement in expected deal close dates using available CRM evidence.",
+      "category": "Sales",
+      "directory": "Sales/Deal-Slippage-Investigator",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "91234682c991402a4521988ab24c8bc840d069d86174867033f34afa3a5d3015"
+    },
+    {
+      "uid": "01M3SGQEAX6444N9ZPMMQEBFBT",
+      "name": "Lead Scraper",
+      "description": "Turns a plain request such as restaurants in Pune into an Apify scrape, removes duplicates and saves structured lead records to Notion.",
+      "category": "Sales",
+      "directory": "Sales/Lead-Scraper",
+      "created": "2026-10-01T19:18:10.463Z",
+      "author": "Viorant",
+      "sha": "b2891d81ecab9155590081014f03a03b3830a97cb90fe8c7a888f419cf39a9c8"
+    },
+    {
+      "uid": "ecommerce-assistant",
+      "name": "Product Listing Assistant",
+      "description": "Write product listings and review them against supplied marketplace requirements.",
+      "category": "Sales",
+      "directory": "Sales/Product-Listing-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f61bc08f0712d2b28bd2150affa43b1d8baa367c2ca8a786017c1c292b684370"
+    },
+    {
+      "uid": "rfp-compliance-matrix",
+      "name": "RFP Compliance Matrix",
+      "description": "Turns a tender and a capability pack into a cited compliance matrix and an honest bid or no-bid call, with gating requirements surfaced first.",
+      "category": "Sales",
+      "directory": "Sales/RFP-Compliance-Matrix",
+      "created": "2026-09-23T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "01b3737ef8b6c2f85301cb6cd41983c4952278e6eff5cd90d2690f233eab8b9a"
+    },
+    {
+      "uid": "sales-assistant",
+      "name": "Sales Workflow Assistant",
+      "description": "Prepare account briefs, meeting materials, sales drafts and forecasts.",
+      "category": "Sales",
+      "directory": "Sales/Sales-Workflow-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "764f97b703f8e484120ed89937cdb79b15a8a123943941cd61c38960cbb11274"
+    },
+    {
+      "uid": "access-review-assistant",
+      "name": "Access Recertification Reviewer",
+      "description": "Reconcile access-review evidence against approved roles and prepare reviewer decisions.",
+      "category": "Security",
+      "directory": "Security/Access-Recertification-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "0507363d940c7007e62e4a57e0918ab56c985429a2a6561821c0a1d1e79c0e66"
+    },
+    {
+      "uid": "appsec-finding-triage",
+      "name": "Application Security Finding Triage",
+      "description": "Triages one raw security finding: scope gate, exploitability-weighted severity, developer confirmation path, named fix and detection note, with secrets and personal data redacted.",
+      "category": "Security",
+      "directory": "Security/Application-Security-Finding-Triage",
+      "created": "2026-09-23T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f01e34b32d0639c225907e40458d325c2cb8a8fd9f3035ce28ee5404324edddd"
+    },
+    {
+      "uid": "security-assistant",
+      "name": "Defensive Threat Intelligence Assistant",
+      "description": "Summarize supplied advisories and prioritize remediation for affected systems.",
+      "category": "Security",
+      "directory": "Security/Defensive-Threat-Intelligence-Assistant",
+      "created": "2026-12-10T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4a00698b92b8edaec312c5dd828750c4604057c7c322b7cc96fc7a4e3c4099f8"
+    },
+    {
+      "uid": "vendor-questionnaire-assistant",
+      "name": "Vendor Security Questionnaire Reviewer",
+      "description": "Review vendor security answers against requested controls and supporting evidence.",
+      "category": "Security",
+      "directory": "Security/Vendor-Security-Questionnaire-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "0c14f5a14da5cbaad6d54abd8229ac3e9307dfd2ac07e4518ed9720b51491a9b"
+    },
+    {
+      "uid": "viorant-appointment-no-show-logger",
+      "name": "Viorant Appointment No-Show Logger",
+      "description": "Turn attendance records into a consistent no-show incident log.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Appointment-No-Show-Logger",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2bdee0fca0ef9f5c9b6426bf62c5da70f788b97e3fa60dfe7b6dd4eab573b70a"
+    },
+    {
+      "uid": "viorant-client-acceptance-checklist-builder",
+      "name": "Viorant Client Acceptance Checklist Builder",
+      "description": "Convert agreed service deliverables into a client acceptance checklist.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Client-Acceptance-Checklist-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4f6d18b3826e3b5741f50d16ae9d7f7e1ff3a49877b7687068cb15e92e8bf40b"
+    },
+    {
+      "uid": "viorant-client-asset-intake-checker",
+      "name": "Viorant Client Asset Intake Checker",
+      "description": "Check that a service client supplied the files and approvals required to start.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Client-Asset-Intake-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "8f64334d5b4a62c310052b8f817848698aea566faca4935a79aaca83ecd014dd"
+    },
+    {
+      "uid": "viorant-client-data-return-checklist",
+      "name": "Viorant Client Data Return Checklist",
+      "description": "Prepare a checklist for returning client files at the end of a service engagement.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Client-Data-Return-Checklist",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "12737f1ebf99b06196cbea1c1a98e280bd74761898e3f2b3b30d5bc67e48e752"
+    },
+    {
+      "uid": "viorant-client-review-request-drafter",
+      "name": "Viorant Client Review Request Drafter",
+      "description": "Draft a review request after a completed service engagement.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Client-Review-Request-Drafter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "907d6931be285968b2abf8e5c35ddd3ca04b8e9a5b4891d2b4683ad09e162623"
+    },
+    {
+      "uid": "viorant-on-site-visit-checklist-builder",
+      "name": "Viorant On-Site Visit Checklist Builder",
+      "description": "Build a practical readiness checklist for a service visit at a client site.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/On-Site-Visit-Checklist-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "c460354245b8999943100e7a94d8ebc466c9f529162daae7dfe6db0a39aca098"
+    },
+    {
+      "uid": "viorant-proposal-follow-up-drafter",
+      "name": "Viorant Proposal Follow-up Drafter",
+      "description": "Draft one follow-up for a pending service proposal using the contact history.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Proposal-Follow-up-Drafter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a5aea388aaaef0c20856b5b0f465c76556467c78fe6214c4d4009184c4b27eb2"
+    },
+    {
+      "uid": "viorant-service-area-eligibility-checker",
+      "name": "Viorant Service Area Eligibility Checker",
+      "description": "Determine whether a job location falls inside the provider’s coverage rules.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Area-Eligibility-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2e20e4bd20625aa9a8c3e9f22be9323fdc1094a6a353eeb43184307046d2492b"
+    },
+    {
+      "uid": "viorant-service-cancellation-terms-summarizer",
+      "name": "Viorant Service Cancellation Terms Summarizer",
+      "description": "Explain the provider’s supplied cancellation and rescheduling terms for one appointment.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Cancellation-Terms-Summarizer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "776c3eaf306c3a6d4c8fdd2d024a528d129863be5881c452f099c1e9f7d8db0e"
+    },
+    {
+      "uid": "viorant-service-capacity-planner",
+      "name": "Viorant Service Capacity Planner",
+      "description": "Check whether booked work and new service jobs fit the owner’s capacity.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Capacity-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "43c69e6dac8c1c4410f95cd17750668e5b3dfe0420279a222e6a97b6323a389b"
+    },
+    {
+      "uid": "viorant-service-change-request-reviewer",
+      "name": "Viorant Service Change Request Reviewer",
+      "description": "Compare a client change request with the agreed scope and draft a change note.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Change-Request-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a8704ad5a298a720e3c264ab47c1947e0a7cf9e7ecc7fe02b28968fcd7c29519"
+    },
+    {
+      "uid": "viorant-service-delivery-status-note",
+      "name": "Viorant Service Delivery Status Note",
+      "description": "Draft a client status note from the provider’s confirmed delivery updates.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Delivery-Status-Note",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "7f4fe27dbfe4ef2d7ee50a4053aa99023a24aaa1654025fc3d6599e6a47e4d15"
+    },
+    {
+      "uid": "viorant-service-inquiry-fit-screener",
+      "name": "Viorant Service Inquiry Fit Screener",
+      "description": "Screen a new inquiry against the provider’s services, minimum job size and exclusions.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Inquiry-Fit-Screener",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "2394dab4915d3ea7dddebed7143f2ed4b3890aab61e5804846ea62720adc889c"
+    },
+    {
+      "uid": "viorant-service-kit-restock-checklist",
+      "name": "Viorant Service Kit Restock Checklist",
+      "description": "Turn counts and reorder thresholds into a restock list for upcoming service jobs.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Kit-Restock-Checklist",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "92f1872b6f6dd5e4ab1a7afd04caef4480fc0a49cfc28a97bcccbb3d50506227"
+    },
+    {
+      "uid": "viorant-service-package-cost-worksheet",
+      "name": "Viorant Service Package Cost Worksheet",
+      "description": "Calculate the direct cost and contribution of a standard service package.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Package-Cost-Worksheet",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "b3f73063419a775baa8778809b4c78be28df9f86b64f1013c5e27c53cfcdde0f"
+    },
+    {
+      "uid": "viorant-service-quote-builder",
+      "name": "Viorant Service Quote Builder",
+      "description": "Calculate an itemized service quote from a supplied rate card and job brief.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Quote-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "57d29857934eebbb9e33849e4b9f755a8647d1c85dd65675dcb4d51038540d6e"
+    },
+    {
+      "uid": "viorant-service-referral-partner-matcher",
+      "name": "Viorant Service Referral Partner Matcher",
+      "description": "Compare an out-of-scope inquiry with a supplied partner directory.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Referral-Partner-Matcher",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "6c2235c0a45af1e0585a2b966b0e56979de7a4f544bc385d65eef543412c9af0"
+    },
+    {
+      "uid": "viorant-service-warranty-intake-organizer",
+      "name": "Viorant Service Warranty Intake Organizer",
+      "description": "Collect the facts needed to hand off a service warranty claim.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Service-Warranty-Intake-Organizer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "14386325ee88484d8510d4301becbb12e45238aa707c446420761be378b950e7"
+    },
+    {
+      "uid": "viorant-subcontractor-work-order-drafter",
+      "name": "Viorant Subcontractor Work Order Drafter",
+      "description": "Prepare a subcontractor work order from an approved job brief.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Subcontractor-Work-Order-Drafter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ceef978c683d0d68766949b0976e0c224164319a16db2499a7729df98d5d93b7"
+    },
+    {
+      "uid": "viorant-testimonial-permission-tracker",
+      "name": "Viorant Testimonial Permission Tracker",
+      "description": "Track whether client testimonials have permission for specific uses.",
+      "category": "Solopreneurs",
+      "directory": "Solopreneurs/Testimonial-Permission-Tracker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "b5f41def79f29d6ea9abc3036dd03459d8808d882fe6944ac55bc368eb5f7580"
+    },
+    {
+      "uid": "viorant-activation-event-trace-checker",
+      "name": "Viorant Activation Event Trace Checker",
+      "description": "Trace one onboarding journey against expected event order and known prerequisites.",
+      "category": "Startups",
+      "directory": "Startups/Activation-Event-Trace-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cb27a8f43265e9f17f6f04806734c46fc37f9177a16c586c01e1afc1e904d3d7"
+    },
+    {
+      "uid": "viorant-beta-exit-readiness-scorecard",
+      "name": "Viorant Beta Exit Readiness Scorecard",
+      "description": "Assess a product beta against its agreed exit criteria.",
+      "category": "Startups",
+      "directory": "Startups/Beta-Exit-Readiness-Scorecard",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4386e0e193d15963843d0057841f5b0e7c21529eec2d9c04fe47193edcdbc287"
+    },
+    {
+      "uid": "viorant-build-or-buy-criteria-mapper",
+      "name": "Viorant Build or Buy Criteria Mapper",
+      "description": "Compare build and buy options against a startup’s stated decision criteria.",
+      "category": "Startups",
+      "directory": "Startups/Build-or-Buy-Criteria-Mapper",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "75bf75f995e88692c26c8f69d4cf3a0119d236ff4aa460572765c599acfcd827"
+    },
+    {
+      "uid": "viorant-community-feedback-deduplicator",
+      "name": "Viorant Community Feedback Deduplicator",
+      "description": "Group repeated product feedback into traceable threads without inflating demand.",
+      "category": "Startups",
+      "directory": "Startups/Community-Feedback-Deduplicator",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9331d1d28de73d831bc708910a827eab93db7d1a7edceda5547c8d45c55c2523"
+    },
+    {
+      "uid": "viorant-competitor-distribution-teardown",
+      "name": "Viorant Competitor Distribution Teardown",
+      "description": "Assess a competitor’s acquisition tactics from supplied public evidence.",
+      "category": "Startups",
+      "directory": "Startups/Competitor-Distribution-Teardown",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e50642f96427ce50a78df3d59b0209435f500a61fcdb765f93d63fc723c11d8e"
+    },
+    {
+      "uid": "viorant-customer-advisory-board-agenda-builder",
+      "name": "Viorant Customer Advisory Board Agenda Builder",
+      "description": "Build a customer advisory session agenda around decisions and feedback goals.",
+      "category": "Startups",
+      "directory": "Startups/Customer-Advisory-Board-Agenda-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "fd140fc8b2604c262aeaa173fe12c7775dbbf2ec84cfd33f4281f9a28fe1c153"
+    },
+    {
+      "uid": "viorant-customer-interview-evidence-coder",
+      "name": "Viorant Customer Interview Evidence Coder",
+      "description": "Code customer interview excerpts into traceable evidence about needs and workarounds.",
+      "category": "Startups",
+      "directory": "Startups/Customer-Interview-Evidence-Coder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9cb744cdd16d0cf59c0d79ff25a1e3021693729405985c14c7a6cd82eda37b90"
+    },
+    {
+      "uid": "viorant-design-partner-fit-scorer",
+      "name": "Viorant Design Partner Fit Scorer",
+      "description": "Score nominated design partners against a pilot’s participation requirements.",
+      "category": "Startups",
+      "directory": "Startups/Design-Partner-Fit-Scorer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9a3a85a8899ad7d3ff531366b9ce8c43f242ffbddc16155564b0e6c19789cd02"
+    },
+    {
+      "uid": "viorant-early-access-support-playbook-drafter",
+      "name": "Viorant Early Access Support Playbook Drafter",
+      "description": "Draft response and escalation rules for an early-access product cohort.",
+      "category": "Startups",
+      "directory": "Startups/Early-Access-Support-Playbook-Drafter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "93929f0964742bb051561cc38acfa1c86ea24a37648c722a71d9573862d3eeeb"
+    },
+    {
+      "uid": "viorant-feature-flag-retirement-reviewer",
+      "name": "Viorant Feature Flag Retirement Reviewer",
+      "description": "Review evidence that a product feature flag is ready for retirement.",
+      "category": "Startups",
+      "directory": "Startups/Feature-Flag-Retirement-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "337c0ac00ac67a5e14d547907d1a339c4c0239cd3c360d14694595980bb966e6"
+    },
+    {
+      "uid": "viorant-integration-listing-readiness-checker",
+      "name": "Viorant Integration Listing Readiness Checker",
+      "description": "Check an integration marketplace listing against its submission requirements.",
+      "category": "Startups",
+      "directory": "Startups/Integration-Listing-Readiness-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "8fdfaeec5336fd5efe010f1078ea1a19bdb46ba37f5e936b1658c65d79383bb5"
+    },
+    {
+      "uid": "viorant-investor-update-drafter",
+      "name": "Viorant Investor Update Drafter",
+      "description": "Turn verified startup metrics and milestones into a concise investor update.",
+      "category": "Startups",
+      "directory": "Startups/Investor-Update-Drafter",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e860b27423a59b0e87f3678dad5669a59e8e6bb903649ebbd828f8d30a793b51"
+    },
+    {
+      "uid": "viorant-launch-demo-storyboard",
+      "name": "Viorant Launch Demo Storyboard",
+      "description": "Turn a product workflow into a short launch-demo storyboard.",
+      "category": "Startups",
+      "directory": "Startups/Launch-Demo-Storyboard",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cb44e97f1b9d7edb27e8cc200dac4094d68035886adf9a561ae73487ecd6cb3f"
+    },
+    {
+      "uid": "viorant-pricing-page-plan-matrix-auditor",
+      "name": "Viorant Pricing Page Plan Matrix Auditor",
+      "description": "Check that plan entitlements are accurately represented on a pricing page.",
+      "category": "Startups",
+      "directory": "Startups/Pricing-Page-Plan-Matrix-Auditor",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "c3549cc9ab6948ddd4767e3b48dd98626c40a27a1ceceaed6081a8e68275950b"
+    },
+    {
+      "uid": "viorant-product-claim-evidence-checker",
+      "name": "Viorant Product Claim Evidence Checker",
+      "description": "Check product-launch claims against the evidence supplied for each claim.",
+      "category": "Startups",
+      "directory": "Startups/Product-Claim-Evidence-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "604afc74486c8fb074c6d2abdb32368a8d2ef6bdff76252d478d45e71d2d1d02"
+    },
+    {
+      "uid": "viorant-search-content-refresh-prioritizer",
+      "name": "Viorant Search Content Refresh Prioritizer",
+      "description": "Rank existing pages for a refresh using search and content evidence.",
+      "category": "Startups",
+      "directory": "Startups/Search-Content-Refresh-Prioritizer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "8a7db9b691271d52e962a45c8b128ac21910adfc6566eb3459ad28537e14207d"
+    },
+    {
+      "uid": "viorant-search-visibility-change-triage",
+      "name": "Viorant Search Visibility Change Triage",
+      "description": "Explain changes in organic search visibility using supplied period reports.",
+      "category": "Startups",
+      "directory": "Startups/Search-Visibility-Change-Triage",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "b67e4d568d70c7319371cb72fff9863edf5b708ed7b60da8b505d25b89174568"
+    },
+    {
+      "uid": "viorant-startup-pricing-interview-guide",
+      "name": "Viorant Startup Pricing Interview Guide",
+      "description": "Draft a neutral interview guide about buyer budgets and purchase trade-offs.",
+      "category": "Startups",
+      "directory": "Startups/Startup-Pricing-Interview-Guide",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "c70b009a6f8ab7d6689d4da0374412010c3bff1892878e60312386e9db6db578"
+    },
+    {
+      "uid": "viorant-vendor-exit-readiness-reviewer",
+      "name": "Viorant Vendor Exit Readiness Reviewer",
+      "description": "Identify gaps in a startup’s ability to migrate away from a vendor.",
+      "category": "Startups",
+      "directory": "Startups/Vendor-Exit-Readiness-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "36733bad23da1cc6aa0ab5d252a38ef90433010e4a59b6298899436f72f36b90"
+    },
+    {
+      "uid": "viorant-waitlist-invitation-batch-planner",
+      "name": "Viorant Waitlist Invitation Batch Planner",
+      "description": "Prioritize an opt-in waitlist batch using cohort goals and capacity limits.",
+      "category": "Startups",
+      "directory": "Startups/Waitlist-Invitation-Batch-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "37d44c4b1f5b40749eb831368d283e482bf1f7f12b5a80529d29f26f4847ea00"
+    },
+    {
+      "uid": "viorant-assignment-requirements-trace-checker",
+      "name": "Viorant Assignment Requirements Trace Checker",
+      "description": "Map a student’s draft to the deliverables and constraints in an assignment brief.",
+      "category": "University",
+      "directory": "University/Assignment-Requirements-Trace-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "ee3b5b0ca4eddf705a88008209cfcb5c9349708b09651dd5962ffedb9d7cf244"
+    },
+    {
+      "uid": "viorant-citation-reference-crosscheck",
+      "name": "Viorant Citation Reference Crosscheck",
+      "description": "Reconcile in-text citation keys with bibliography entries in a supplied manuscript.",
+      "category": "University",
+      "directory": "University/Citation-Reference-Crosscheck",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "a3bf980b110c85b361215211e12c496ce075f0ecff4e549be893a1870fdaa7d2"
+    },
+    {
+      "uid": "viorant-conference-abstract-limit-checker",
+      "name": "Viorant Conference Abstract Limit Checker",
+      "description": "Check a conference abstract against the submission’s format and word limits.",
+      "category": "University",
+      "directory": "University/Conference-Abstract-Limit-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "b354932db186a00f8cfe46314f294c46ade810e665c5524aff0fcd1210b9f3b2"
+    },
+    {
+      "uid": "viorant-course-deadline-extractor",
+      "name": "Viorant Course Deadline Extractor",
+      "description": "Extract dated course deliverables from named syllabi and announcements.",
+      "category": "University",
+      "directory": "University/Course-Deadline-Extractor",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "13705405fb8e2de277d8a5372c258ae210559c4482b311fb290ca6cd756e431d"
+    },
+    {
+      "uid": "viorant-course-prerequisite-path-checker",
+      "name": "Viorant Course Prerequisite Path Checker",
+      "description": "Check a proposed term schedule against supplied program prerequisite rules.",
+      "category": "University",
+      "directory": "University/Course-Prerequisite-Path-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "63806b77758a5425a84f5f5afa827edc79cde8f7850c7c18c9ac1559e3f683e6"
+    },
+    {
+      "uid": "viorant-exam-revision-coverage-planner",
+      "name": "Viorant Exam Revision Coverage Planner",
+      "description": "Build an exam revision plan around syllabus topics and confidence gaps.",
+      "category": "University",
+      "directory": "University/Exam-Revision-Coverage-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cae51ade76c842ad028073853a1ac616926362bada87cff2e49aa15b9424a850"
+    },
+    {
+      "uid": "viorant-lab-report-rubric-mapper",
+      "name": "Viorant Lab Report Rubric Mapper",
+      "description": "Map a student’s existing lab report sections to course rubric requirements.",
+      "category": "University",
+      "directory": "University/Lab-Report-Rubric-Mapper",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e71cf8bfc1affbe5965f6216f936476888b9c8a536f9e7d6d9339adf35296191"
+    },
+    {
+      "uid": "viorant-literature-screening-assistant",
+      "name": "Viorant Literature Screening Assistant",
+      "description": "Screen titles and abstracts against a supplied review protocol.",
+      "category": "University",
+      "directory": "University/Literature-Screening-Assistant",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "f638d93c2cade4936e5799f39a435c827237a8214d8ee8fbc112ba694744f16e"
+    },
+    {
+      "uid": "viorant-office-hours-question-preparer",
+      "name": "Viorant Office Hours Question Preparer",
+      "description": "Turn a student’s attempted work into a concise office-hours question list.",
+      "category": "University",
+      "directory": "University/Office-Hours-Question-Preparer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "536323cb724e074c6dcf739dd81ca77c644de2e5670fea1eccab3f64a2364907"
+    },
+    {
+      "uid": "viorant-peer-review-response-matrix",
+      "name": "Viorant Peer Review Response Matrix",
+      "description": "Map reviewer comments to revisions, evidence and unresolved responses.",
+      "category": "University",
+      "directory": "University/Peer-Review-Response-Matrix",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "e400719104974df8fc52e527a68053202a3e60d6e1b9591f80946fe4609df563"
+    },
+    {
+      "uid": "viorant-qualitative-coding-consistency-reviewer",
+      "name": "Viorant Qualitative Coding Consistency Reviewer",
+      "description": "Check whether qualitative coding decisions follow the research codebook.",
+      "category": "University",
+      "directory": "University/Qualitative-Coding-Consistency-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "531bb7d58257fb05d25cee51963b37d53f16056932b390a0410cd79d206d24ea"
+    },
+    {
+      "uid": "viorant-replication-materials-inventory",
+      "name": "Viorant Replication Materials Inventory",
+      "description": "Inventory the files and instructions a reader would need to reproduce a published analysis.",
+      "category": "University",
+      "directory": "University/Replication-Materials-Inventory",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9df9ed59ce570bc7d3320d1e0cccdbf5e67554520eb0f697223d64a368484e90"
+    },
+    {
+      "uid": "viorant-research-data-dictionary-reviewer",
+      "name": "Viorant Research Data Dictionary Reviewer",
+      "description": "Check a research data dictionary for missing definitions and incompatible encodings.",
+      "category": "University",
+      "directory": "University/Research-Data-Dictionary-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "13f3cddac98605ad4e6c65950790369627b9a1951159ba0659d63041c08373ef"
+    },
+    {
+      "uid": "viorant-research-paper-validator",
+      "name": "Viorant Research Paper Validator",
+      "description": "Audit whether a manuscript’s claims, methods and reported results are supported by its evidence.",
+      "category": "University",
+      "directory": "University/Research-Paper-Validator",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "3df9db4e09815b54f9b57da469da28c34ba829a7d476f521a18c23b439ed2e72"
+    },
+    {
+      "uid": "viorant-research-poster-layout-planner",
+      "name": "Viorant Research Poster Layout Planner",
+      "description": "Organize supplied research content into a poster layout for the available space.",
+      "category": "University",
+      "directory": "University/Research-Poster-Layout-Planner",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "4787b4dcf89558b7f990f98d57d947958e4e715b879090daeb883c1f8a6437a6"
+    },
+    {
+      "uid": "viorant-seminar-discussion-question-builder",
+      "name": "Viorant Seminar Discussion Question Builder",
+      "description": "Draft discussion questions grounded in assigned readings.",
+      "category": "University",
+      "directory": "University/Seminar-Discussion-Question-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "9fd92384352ca1cf8611ca35ffbaf89693ecb73c49955319a5295d37a03df98e"
+    },
+    {
+      "uid": "viorant-statistical-assumption-checker",
+      "name": "Viorant Statistical Assumption Checker",
+      "description": "Review whether a proposed statistical method fits the study design and supplied data.",
+      "category": "University",
+      "directory": "University/Statistical-Assumption-Checker",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "6865f17941f8a2f816298d0b0f0c3688807aff99d53d9915a0e0a05f52a8712d"
+    },
+    {
+      "uid": "viorant-study-recruitment-copy-reviewer",
+      "name": "Viorant Study Recruitment Copy Reviewer",
+      "description": "Check participant recruitment copy against supplied institutional approval conditions.",
+      "category": "University",
+      "directory": "University/Study-Recruitment-Copy-Reviewer",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "cc09bf9123e0cf811689503de08949b0be13eefcdb2a2965d2ae661f2cb21946"
+    },
+    {
+      "uid": "viorant-thesis-defense-practice-builder",
+      "name": "Viorant Thesis Defense Practice Builder",
+      "description": "Generate defense practice questions from the student’s supplied thesis summary.",
+      "category": "University",
+      "directory": "University/Thesis-Defense-Practice-Builder",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "47005c93fabe9c2050579981a3c996b4b163ebb3a352d6e053c6d9087916b6cc"
+    },
+    {
+      "uid": "viorant-thesis-milestone-mapper",
+      "name": "Viorant Thesis Milestone Mapper",
+      "description": "Build a thesis timeline from program requirements and supervisor checkpoints.",
+      "category": "University",
+      "directory": "University/Thesis-Milestone-Mapper",
+      "created": "2026-12-11T00:00:00.000Z",
+      "author": "Viorant",
+      "sha": "400b27fba90af30486c2d518c1bb2b0e25133fa368ebd517682d5bf95fa2bbbb"
     }
   ]
 }

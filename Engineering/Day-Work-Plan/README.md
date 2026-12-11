@@ -224,7 +224,7 @@ Check these before relying on the agent. They are reported as found in this copy
 - **GitHub is not declared.** The `viorant-github` skill lists GitHub tools (connector id `api-githubcopilot-com`), but `manifest.requires` has no GitHub connector. Until one is added, the agent cannot read pull requests and should report that GitHub cannot see the repos. To fix, find the connector with `vio connectors github`, add it to `requires` with its exact tool names, then run the digest and validate steps.
 - **No date tool.** The prompt tells the agent to call a `viorant-tools` skill for today's date, but no such skill is bundled, and none of the three skills lists the built-in `current_time` tool in its `allowed-tools`. Once an agent has skills, it can only call tools named there, so the date step may fail or fall back to a guess. Adding `current_time` to a skill's `allowed-tools` would resolve it.
 - **Memory is not read back.** The agent writes lasting blockers to the runtime memory but only reads the seed memory, so later runs do not see what earlier runs stored.
-- **Generic skill text.** The `generate-status-report` body is cut off mid-sentence, tells the agent to ask the user questions and offer Confluence publishing, and grants Jira and Confluence write tools (create, edit, transition, comment). The system prompt keeps the run read-only and unattended, but review the skill if you want strict read-only access. The `slack-messaging` skill also carries a duplicated frontmatter block in its body.
+- **Duplicate Slack frontmatter.** The `slack-messaging` skill carries a duplicated frontmatter block in its body.
 
 ## Make this yours
 

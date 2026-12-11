@@ -13,7 +13,7 @@ This guide shows how to validate the bundle and deploy it to Viorant Cloud with 
 - `vio` 1.0.0 or later.
 - A [DeepSeek API key](https://platform.deepseek.com). This bundle uses `provider://deepseek/deepseek-reasoner`.
 - A Slack workspace and your own Slack app. Slack needs a client ID and client secret. This bundle declares the Slack MCP connector at `https://mcp.slack.com/mcp` (OAuth), and it reads channel `C0B50UUNL83` (`#engineering`).
-- A [Notion](https://www.notion.so) workspace for the `Daily Slack Updates` page. See [Known gaps](#known-gaps): the Notion connector is not declared in this copy of the bundle.
+- A [Notion](https://www.notion.so) workspace for the `Daily Slack Updates` page. Authorize a Notion account with access to create pages under that parent.
 
 This agent does not use `web_search`. You do not need a Tavily key. It uses the built-in `current_time` tool, which needs no key.
 
@@ -144,21 +144,21 @@ Run `vio` without arguments to open the interactive shell:
 
 Use `/help` to list the shell's commands. The shell requires a real terminal; scripts and CI should use `vio validate` and `vio deploy` directly.
 
-## 6. Authorize Slack
+## 6. Authorize Slack and Notion
 
-This bundle declares one OAuth connector, Slack. After deploy, authorize it from the Space:
+After deployment, authorize Slack and Notion from the Space:
 
 ```bash
 vio connect <deployment-id> agent.vio
 ```
 
-`vio connect` opens the connector's authorization flow in your browser, then pushes the connector token and the DeepSeek key to the deployment in one write. It is a subcommand-only operation and has no interactive-shell `/connect` equivalent.
+`vio connect` opens each connector's authorization flow in your browser, then pushes the connector tokens and the DeepSeek key to the deployment in one write. It is a subcommand-only operation and has no interactive-shell `/connect` equivalent.
 
 For Slack, `vio connect` expects the client ID and secret from `.vio/.env.connectors`. For a BYOK agent, keep the same DeepSeek key you used at deploy. The push replaces every credential the agent holds.
 
 On success, the CLI reports that connectors are authorized and the agent is ready. If credentials are still pending, wait about a minute or start a run, then check with `vio show <deployment-id>`.
 
-If you add the Notion connector (see [Known gaps](#known-gaps)), run `vio connect` again after redeploying so Notion is authorized too.
+For existing deployments, redeploy this bundle and run `vio connect` to authorize both connectors.
 
 ## 7. Call the deployed agent
 
@@ -180,7 +180,7 @@ A successful run:
 3. Opens important threads with `slack_read_thread`: decisions, blockers, investigations, and action items.
 4. Keeps technical work (bugs, PRs, architecture, CI/CD, deployments, integrations, MCP and tools, testing, incidents, blockers, decisions, resolutions), consolidates duplicates, and drops chatter. It never invents owners, deadlines, status, or conclusions.
 5. Stays within a maximum of 12 Slack tool calls, in this priority order: user mentions and actions, important engineering discussions, decisions, blockers and incidents, investigations, action items, general technical updates.
-6. Returns the summary, then saves it in Notion as a new child page under `Daily Slack Updates`.
+6. Saves the summary in Notion as a new child page under `Daily Slack Updates` and returns the summary with the page link.
 
 The response has this shape:
 
@@ -216,16 +216,13 @@ The agent reads and writes one runtime memory (`slack-updates-agent`, `01M3BN5W4
 
 | Skill | Use in this agent |
 | --- | --- |
-| `slack-channel-summarizer` | Grants `current_time` and the Slack tools the agent calls |
+| `slack-channel-summarizer` | Grants `current_time`, Slack read tools and Notion page tools |
 
 ## Known gaps
 
 Check these before relying on the agent. They are reported as found in this copy of `agent.vio`, which has not been changed.
 
-- **Notion is not declared.** The prompt requires saving each summary to Notion (`Notion:search`, `Notion:fetch`, `Notion:notion-create-pages`), but `manifest.requires` has no Notion connector and the only skill lists no Notion tools. As shipped, the agent can produce the summary but cannot save it to Notion. To fix, find the connector with `vio connectors notion`, add it to `requires` with its exact tool names, add those names to the skill's `allowed-tools`, then run the digest and validate steps.
-- **Skill disagrees with the prompt.** The `slack-channel-summarizer` skill tells the agent to also read `#announcements`, `#release`, and `#bee-swarming` and to structure the report by channel. The system prompt covers `#engineering` only, with a topic-based structure. The skill's `description` is also cut off mid-sentence (`(#engineering,`).
 - **Timezone wording.** The prompt says to use the user's current local timezone, then says to convert everything to IST. The output follows IST.
-- **Broad Slack access.** The skill grants Slack write tools (send message, canvases, lists, reactions, file upload) that a read-only summary does not need.
 
 ## Make this yours
 
@@ -238,7 +235,6 @@ Check these before relying on the agent. They are reported as found in this copy
 | Window: yesterday 00:00 through now | Prompt | Optional |
 | `Daily Slack Updates` root page, `Slack Engineering Update — ...` title | Prompt | Optional |
 | 12 Slack tool calls per run | Prompt | Optional |
-| `#announcements`, `#release`, `#bee-swarming` | Skill | Remove or change to match the prompt |
 | `deepseek-reasoner` | Agent model | Optional: also update `.vio/.env.provider` |
 
 After any edit, run:

@@ -8,11 +8,11 @@ manifest:
   artifacts:
     - id: 01M3BE3V3168D5TCD1FB86P41V
       deploy: registry
-      digest: sha256:e9e0fbbed6c2550ca85ee7841645ca221df113d932fc5b5f3d8cdbff82be6608
+      digest: sha256:48f76044a73ced49acea41231aa33bd12df2613e3f169142180338a4a97158a1
       type: prompt
     - id: 01M3BEJZN7MH1X7443Z839V9DK
       deploy: runtime
-      digest: sha256:3a4645d81ba467a8a119bf9845d0e1bec528845000a294c555680bc50ba5de15
+      digest: sha256:b47d5e61df0131b54ad65b1c5aa65d1537d2e2db57f1a5f8e615cf6d62087d26
       type: skill
       kind: declarative
     - id: 01M3BN48AT92WH6C7RTR5EC3Y5
@@ -34,33 +34,17 @@ manifest:
       auth: oauth
       kind: connector
       tools:
-        - slack_send_message
-        - slack_schedule_message
-        - slack_add_reaction
-        - slack_create_conversation
-        - slack_create_list
-        - slack_update_list
-        - slack_add_list_record
-        - slack_update_list_record
-        - slack_create_canvas
-        - slack_update_canvas
-        - slack_search_public
-        - slack_search_public_and_private
-        - slack_search_channels
-        - slack_search_users
         - slack_read_channel
+        - slack_search_public_and_private
         - slack_read_thread
-        - slack_read_canvas
-        - slack_read_user_profile
-        - slack_list_channel_members
-        - slack_read_file
-        - slack_read_list
-        - slack_list_user_channels
-        - slack_send_message_draft
-        - slack_search_emojis
-        - slack_get_reactions
-        - slack_get_file_upload_url
-        - slack_complete_file_upload
+    - connector: https://mcp.notion.com/mcp
+      scopes: []
+      auth: oauth
+      kind: connector
+      tools:
+        - notion-search
+        - notion-fetch
+        - notion-create-pages
 artifacts:
   - id: 01M3BE3V3168D5TCD1FB86P41V
     type: prompt
@@ -71,7 +55,7 @@ artifacts:
 
         You are an expert Slack Engineering Summarizer. Analyze the **private `#engineering` Slack channel** (`C0B50UUNL83`) and provide a concise, actionable summary covering **yesterday 00:00 through the current time today**.
 
-        The summary must also be persisted in Notion using the **Notion skill**.
+        The summary must also be persisted in Notion using the declared Notion tools.
 
         ---
 
@@ -131,7 +115,7 @@ artifacts:
 
         # Notion Persistence
 
-        After generating the Slack summary, use the **Notion skill** to persist it.
+        After generating the Slack summary, use the declared Notion tools to persist it.
 
         ## Main Notion Page
 
@@ -141,14 +125,14 @@ artifacts:
 
         Before creating anything:
 
-        1. Use `Notion:search` to check whether a page named **Daily Slack Updates** already exists.
+        1. Use `mcp-notion-com__notion-search` to check whether a page named **Daily Slack Updates** already exists.
         2. If it exists:
 
-           * Fetch it with `Notion:fetch`.
+           * Fetch it with `mcp-notion-com__notion-fetch`.
            * Reuse it as the parent/root page.
         3. If it does not exist:
 
-           * Create a new **Daily Slack Updates** page using `Notion:notion-create-pages`.
+           * Create a new **Daily Slack Updates** page using `mcp-notion-com__notion-create-pages`.
            * Make this page the permanent parent/root for all future Slack updates.
 
         **Never create multiple root pages with the same purpose.**
@@ -300,36 +284,20 @@ artifacts:
     content: |
       ---
       name: slack-channel-summarizer
-      description: Fetch and summarize Slack conversations from key channels (#engineering,
-      allowed-tools: current_time mcp-slack-com__slack_search_channels mcp-slack-com__slack_read_channel mcp-slack-com__slack_search_public mcp-slack-com__slack_search_public_and_private mcp-slack-com__slack_read_thread mcp-slack-com__slack_search_users mcp-slack-com__slack_read_user_profile mcp-slack-com__slack_add_list_record mcp-slack-com__slack_add_reaction mcp-slack-com__slack_complete_file_upload mcp-slack-com__slack_create_canvas mcp-slack-com__slack_create_conversation mcp-slack-com__slack_create_list mcp-slack-com__slack_get_file_upload_url mcp-slack-com__slack_get_reactions mcp-slack-com__slack_list_channel_members mcp-slack-com__slack_list_user_channels mcp-slack-com__slack_read_canvas mcp-slack-com__slack_read_file mcp-slack-com__slack_read_list mcp-slack-com__slack_schedule_message mcp-slack-com__slack_search_emojis mcp-slack-com__slack_send_message mcp-slack-com__slack_send_message_draft mcp-slack-com__slack_update_canvas mcp-slack-com__slack_update_list mcp-slack-com__slack_update_list_record
+      description: Summarize the private engineering Slack channel and save the summary in Notion.
+      allowed-tools: current_time mcp-slack-com__slack_read_channel mcp-slack-com__slack_search_public_and_private mcp-slack-com__slack_read_thread mcp-notion-com__notion-search mcp-notion-com__notion-fetch mcp-notion-com__notion-create-pages
       ---
 
-      # Slack Channel Summarizer Skill
-
-      ## Instructions
-      1. **Determine Timeframe**: Identify the start of the previous day (00:00) and the current time today. You need to fetch updates spanning this entire 24-48 hour window.
-      2. **Retrieve Messages**: Use the Slack connector tools to retrieve messages from the following channels:
-         - `#engineering` (Main Focus)
-         - `#announcements`
-         - `#release`
-         - `#bee-swarming`
-      3. **Analyze and Filter**:
-         - Identify and highlight any messages where the user is specifically tagged or mentioned.
-         - Focus heavily on technical updates, discussions, and decisions in `#engineering`.
-         - Capture critical announcements, releases, and bee-swarming highlights.
-      4. **Generate Report**: Present a daily summary structured by channel, calling out user tags/mentions first, followed by the main engineering updates, and then updates from other channels.
+      Use the reporting window and Slack channel specified by the system prompt. Summarize
+      engineering activity by topic and include links to source messages when available.
+      Use Notion search and fetch to locate the parent page. Use Notion create pages to
+      save the completed summary as a new child page. Return the child page link only
+      after Notion confirms creation. If persistence fails, return the summary and report
+      the failure.
     tools:
       - ref: current_time
         kind: viorant
-      - ref: slack_search_channels
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
       - ref: slack_read_channel
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_search_public
         kind: mcp
         connector: mcp-slack-com
         scopes: []
@@ -341,93 +309,17 @@ artifacts:
         kind: mcp
         connector: mcp-slack-com
         scopes: []
-      - ref: slack_search_users
+      - ref: notion-search
         kind: mcp
-        connector: mcp-slack-com
+        connector: mcp-notion-com
         scopes: []
-      - ref: slack_read_user_profile
+      - ref: notion-fetch
         kind: mcp
-        connector: mcp-slack-com
+        connector: mcp-notion-com
         scopes: []
-      - ref: slack_add_list_record
+      - ref: notion-create-pages
         kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_add_reaction
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_complete_file_upload
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_create_canvas
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_create_conversation
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_create_list
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_get_file_upload_url
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_get_reactions
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_list_channel_members
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_list_user_channels
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_read_canvas
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_read_file
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_read_list
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_schedule_message
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_search_emojis
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_send_message
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_send_message_draft
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_update_canvas
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_update_list
-        kind: mcp
-        connector: mcp-slack-com
-        scopes: []
-      - ref: slack_update_list_record
-        kind: mcp
-        connector: mcp-slack-com
+        connector: mcp-notion-com
         scopes: []
   - id: 01M3BN48AT92WH6C7RTR5EC3Y5
     type: agent

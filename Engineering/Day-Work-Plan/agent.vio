@@ -12,7 +12,7 @@ manifest:
       type: prompt
     - id: 01KZT8T7Q8DZB30P5EXZ7FRVC9
       deploy: runtime
-      digest: sha256:631a5f82383786b16a0b56f669942a8700d7f818ce6b4a005c17b7b3f597a4a1
+      digest: sha256:d2bb16b95d6d0d4f9558700d6ea1eaf1b7ce0805debbe552ffec11bd7b025896
       type: skill
       kind: declarative
     - id: 01KZT9ARAASCX8NTWJXE3RVF4X
@@ -58,25 +58,15 @@ manifest:
         - getConfluencePageInlineComments
         - getConfluenceCommentChildren
         - getConfluencePageDescendants
-        - createConfluencePage
-        - updateConfluencePage
-        - createConfluenceFooterComment
-        - createConfluenceInlineComment
         - getJiraIssue
-        - editJiraIssue
-        - createJiraIssue
         - getTransitionsForJiraIssue
         - getJiraIssueRemoteIssueLinks
         - getVisibleJiraProjects
         - getJiraProjectIssueTypesMetadata
         - getJiraIssueTypeMetaWithFields
-        - addCommentToJiraIssue
-        - transitionJiraIssue
         - searchJiraIssuesUsingJql
         - lookupJiraAccountId
-        - addWorklogToJiraIssue
         - getIssueLinkTypes
-        - createIssueLink
         - search
         - fetch
         - getContentFormatGuide
@@ -185,121 +175,16 @@ artifacts:
     content: |-
       ---
       name: generate-status-report
-      description: 'Generate project status reports from Jira issues and publish to Confluence. When an agent needs to: (1) Create a status report for a project, (2) Summarize project progress or updates, (3) Generate weekly/daily reports from Jira, (4) Publish status summaries to Confluence, or (5) Analyze project blockers and completion. Queries Jira issues, categorizes by status/priority, and creates formatted reports for delivery managers and executives.'
-      allowed-tools: mcp-atlassian-com__add_comment_to_jira_issue mcp-atlassian-com__add_worklog_to_jira_issue mcp-atlassian-com__atlassian_user_info mcp-atlassian-com__create_confluence_footer_comment mcp-atlassian-com__create_confluence_inline_comment mcp-atlassian-com__create_confluence_page mcp-atlassian-com__create_issue_link mcp-atlassian-com__create_jira_issue mcp-atlassian-com__edit_jira_issue mcp-atlassian-com__fetch mcp-atlassian-com__get_accessible_atlassian_resources mcp-atlassian-com__get_confluence_comment_children mcp-atlassian-com__get_confluence_page mcp-atlassian-com__get_confluence_page_descendants mcp-atlassian-com__get_confluence_page_inline_comments mcp-atlassian-com__get_confluence_spaces mcp-atlassian-com__get_issue_link_types mcp-atlassian-com__get_jira_issue mcp-atlassian-com__get_jira_issue_remote_issue_links mcp-atlassian-com__get_jira_issue_type_meta_with_fields mcp-atlassian-com__get_jira_project_issue_types_metadata mcp-atlassian-com__get_pages_in_confluence_space mcp-atlassian-com__get_transitions_for_jira_issue mcp-atlassian-com__get_visible_jira_projects mcp-atlassian-com__lookup_jira_account_id mcp-atlassian-com__search mcp-atlassian-com__search_confluence_using_cql mcp-atlassian-com__search_jira_issues_using_jql mcp-atlassian-com__transition_jira_issue mcp-atlassian-com__update_confluence_page
+      description: Read Jira issues and linked Confluence pages for the day work plan.
+      allowed-tools: mcp-atlassian-com__atlassian_user_info mcp-atlassian-com__fetch mcp-atlassian-com__get_accessible_atlassian_resources mcp-atlassian-com__get_confluence_comment_children mcp-atlassian-com__get_confluence_page mcp-atlassian-com__get_confluence_page_descendants mcp-atlassian-com__get_confluence_page_inline_comments mcp-atlassian-com__get_confluence_spaces mcp-atlassian-com__get_issue_link_types mcp-atlassian-com__get_jira_issue mcp-atlassian-com__get_jira_issue_remote_issue_links mcp-atlassian-com__get_jira_issue_type_meta_with_fields mcp-atlassian-com__get_jira_project_issue_types_metadata mcp-atlassian-com__get_pages_in_confluence_space mcp-atlassian-com__get_transitions_for_jira_issue mcp-atlassian-com__get_visible_jira_projects mcp-atlassian-com__lookup_jira_account_id mcp-atlassian-com__search mcp-atlassian-com__search_confluence_using_cql mcp-atlassian-com__search_jira_issues_using_jql
       ---
-      # Generate Status Report
 
-      ## Keywords
-      status report, project status, weekly update, daily standup, Jira report, project summary, blockers, progress update, Confluence report, sprint report, project update, publish to Confluence, write to Confluence, post report
-
-      Automatically query Jira for project status, analyze issues, and generate formatted status reports published to Confluence.
-
-      *CRITICAL: This skill should be **interactive*. Always clarify scope (time period, audience, Confluence destination) with the user before or after generating the report. Do not silently skip Confluence publishing—always offer it.
-
-      ## Workflow
-
-      Generating a status report follows these steps:
-
-      1. *Identify scope* - Determine project, time period, and target audience
-      2. *Query Jira* - Fetch relevant issues using JQL queries
-      3. *Analyze data* - Categorize issues and identify key insights
-      4. *Format report* - Structure content based on audience and purpose
-      5. *Publish to Confluence* - Create or update a page with the report
-
-      ## Step 1: Identify Scope
-
-      *IMPORTANT*: If the user's request is missing key information, ASK before proceeding with queries. Do not assume defaults without confirmation for Confluence publishing.
-
-      Clarify these details:
-
-      *Project identification:*
-      - Which Jira project key? (e.g., "PROJ", "ENG", "MKTG")
-      - If the user mentions a project by name but not key, search Jira to find the project key
-
-      *Time period:*
-      - If not specified, ask: "What time period should this report cover? (default: last 7 days)"
-      - Options: Weekly (7 days), Daily (24 hours), Sprint-based (2 weeks), Custom period
-
-      *Target audience:*
-      - If not specified, ask: "Who is this report for? (Executives/Delivery Managers, Team-level, or Daily standup)"
-      - *Executives/Delivery Managers*: High-level summary with key metrics and blockers
-      - *Team-level*: Detailed breakdown with issue-by-issue status  
-      - *Daily standup*: Brief update on yesterday/today/blockers
-
-      *Report destination:*
-      - *ALWAYS ASK* if not specified: "Would you like me to publish this report to Confluence? If so, which space should I use?"
-      - If user says yes: Ask for space name or offer to list available spaces
-      - Determine: New page or update existing page?
-      - Ask about parent page if creating under a specific section
-
-      ## Step 2: Query Jira
-
-      Use the searchJiraIssuesUsingJql tool to fetch issues. Build JQL queries based on report needs.
-
-      ### Common Query Patterns
-
-      For comprehensive queries, use the scripts/jql_builder.py utility to programmatically build JQL strings. For quick queries, reference references/jql-patterns.md for examples.
-
-      *All open issues in project:*
-      jql
-      project = "PROJECT_KEY" AND status != Done ORDER BY priority DESC, updated DESC
-
-
-      *Issues updated in last week:*
-      jql
-      project = "PROJECT_KEY" AND updated >= -7d ORDER BY priority DESC
-
-
-      *High priority and blocked issues:*
-      jql
-      project = "PROJECT_KEY" AND (priority IN (Highest, High) OR status = Blocked) AND status != Done ORDER BY priority DESC
-
-
-      *Completed in reporting period:*
-      jql
-      project = "PROJECT_KEY" AND status = Done AND resolved >= -7d ORDER BY resolved DESC
-
-
-      ### Query Strategy
-
-      For most reports, execute multiple targeted queries rather than one large query:
-
-      1. *Completed issues*: Get rece
+      Use the date, assignee and reporting rules from the system prompt to query Jira.
+      Fetch issue status, activity and comments for the relevant tickets. Read linked
+      Confluence pages when they clarify scope or record a decision. Return the evidence
+      needed to draft the plan, including source links.
     tools:
-      - ref: add_comment_to_jira_issue
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: add_worklog_to_jira_issue
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
       - ref: atlassian_user_info
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: create_confluence_footer_comment
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: create_confluence_inline_comment
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: create_confluence_page
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: create_issue_link
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: create_jira_issue
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: edit_jira_issue
         kind: mcp
         connector: mcp-atlassian-com
         scopes: []
@@ -376,14 +261,6 @@ artifacts:
         connector: mcp-atlassian-com
         scopes: []
       - ref: search_jira_issues_using_jql
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: transition_jira_issue
-        kind: mcp
-        connector: mcp-atlassian-com
-        scopes: []
-      - ref: update_confluence_page
         kind: mcp
         connector: mcp-atlassian-com
         scopes: []

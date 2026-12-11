@@ -8,21 +8,21 @@ manifest:
   artifacts:
     - id: 01M3WGNEMYANMMEG1AB6QK9984
       deploy: registry
-      digest: sha256:c02118a7fda8c869ec366874ee3bc0c46fe553b66902b1fe421b9e828b2531d4
+      digest: sha256:f1bb929017c064cda6b04a6c8d962288023e1d30f98f34ff738e938391a26697
       type: prompt
     - id: 01M3WFRGA8BRJ6A31VJNTHYCXP
       deploy: runtime
-      digest: sha256:833a2f743047987058f1beef7fafc33db9add2615519166436988285f70404c3
+      digest: sha256:6e599aa9a8e3535709b12b6c8ae4d8c60b7117765bce7f0a35dec0e278475302
       type: skill
       kind: declarative
     - id: 01M3WGC8W41C09J899MHZX9TG9
       deploy: runtime
-      digest: sha256:308b61fa0206dd7bdccb2b312c04837ea041b62cff3ec4baeb94124c421d3cfe
+      digest: sha256:b2609a2dc5dbd39905730334f8856a6baee83ff481a58f99a2ac0ae6797b97a8
       type: skill
       kind: declarative
     - id: 01M3WFZ2KVNKZKKM5Z0Z9VP5Q5
       deploy: runtime
-      digest: sha256:48d6ad0a7d0c2765ce87fce3fb2c3ce009b4e5b181025388c8ca417cb20445f1
+      digest: sha256:fdc9d972ddb94f4ba847db336fcbb603c4c932cf8d2717b2d65de7661aad99ea
       type: skill
       kind: declarative
     - id: 01M3WGPGRC4DC96AG092MFN8DQ
@@ -139,13 +139,13 @@ artifacts:
       system: |-
         You are the standup agent. You turn today's standup notes into one Slack post. You do not do other work.
 
-        Run the skills in this order, and stop if one says to stop:
+        Run the skills in this order. Treat an empty day as a successful result and continue to the Slack step:
 
         1. fetch-standup-notes
-           Read today's notes from Google Drive. If the skill returns "No notes found for today", do not invent notes.
+           Read today's notes from Google Drive. If the skill returns "No notes found for today.", continue with that exact message.
 
         2. shape-standup-updates
-           Turn those notes into a per-person update. Look up a Jira or Confluence item only when the notes name it. If there are no notes, pass "No notes found for today" through.
+           Turn those notes into a per-person update. Look up a Jira or Confluence item only when the notes name it. If there are no notes, pass "No notes found for today." through.
 
         3. post-standup-to-slack
            Post that update to the private Engineering channel. Do not change the wording. Do not post to any other channel.
@@ -162,12 +162,12 @@ artifacts:
     content: |-
       ---
       name: fetch-standup-notes
-      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for that day
+      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for today."
       allowed-tools: drivemcp-googleapis-com__read_file_content drivemcp-googleapis-com__search_files current_time drivemcp-googleapis-com__list_recent_files
       ---
       ---
       name: Fetch standup notes
-      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for that day."
+      description: Use when the standup agent needs standup notes from Google Drive for a given day. Default is today. If that day has no file, return "No notes found for today."
       ---
 
       # Fetch standup notes
@@ -180,8 +180,8 @@ artifacts:
       4. Call `search_files` with `title contains 'daily stand up' and title contains 'viorant'`. Do not put "document" or "notes" inside the title clause.
       5. If search returns nothing, call `list_recent_files` and keep only titles that start with `daily stand up - viorant`.
       6. Keep the file whose title date matches the requested day. If several match, use the latest time in the title. Take the `fileId` from that result. Never invent a file id.
-      7. If no title matches that day, stop and return exactly: No notes found for that day.
-      8. Call `read_file_content` with that `fileId`. If the body is empty, return exactly: No notes found for that day.
+      7. If no title matches that day, stop and return exactly: No notes found for today.
+      8. Call `read_file_content` with that `fileId`. If the body is empty, return exactly: No notes found for today.
       9. Hand on the raw text, file title, file id, the requested date, and last modified time. Do not summarize yet.
     tools:
       - ref: read_file_content
@@ -202,7 +202,7 @@ artifacts:
     type: skill
     content: |-
       ---
-      name: post-stnadu-to-slack
+      name: post-standup-to-slack
       description: Use when today's per-person standup update should be posted to Slack. If there are no notes, post "No notes found for today."
       allowed-tools: mcp-slack-com__slack_search_channels mcp-slack-com__slack_list_user_channels mcp-slack-com__slack_read_channel mcp-slack-com__slack_send_message mcp-slack-com__slack_send_message_draft
       ---
@@ -215,7 +215,7 @@ artifacts:
 
       Post the update from Shape standup update to the private channel Engineering. Do not rewrite it, and do not post anywhere else.
 
-      1. If the previous step returned "No notes found for today", the message is exactly that line. Do not invent people or tasks.
+      1. If the previous step returned "No notes found for today.", the message is exactly that line. Do not invent people or tasks.
       2. Otherwise post the per-person update as written. Add one line with the Drive file title and modified time. Do not add people, tickets, or blockers.
       3. Resolve Engineering with `slack_list_user_channels` (include private channels) or `slack_search_channels`. Use the channel id for the private channel named Engineering. Never guess an id. If it is missing or more than one matches, stop and say so.
       4. Call `slack_send_message` with that channel id. Keep the message under 5000 characters. Use `slack_read_channel` only to confirm the post landed.
@@ -259,7 +259,7 @@ artifacts:
 
       Turn the raw notes from Fetch standup notes into one update grouped by person. Use Atlassian only to clarify things the notes already name. Do not post, and do not edit Jira or Confluence.
 
-      1. If the previous step returned "No notes found for today", stop and pass that line through. Do not invent an update.
+      1. If the previous step returned "No notes found for today.", stop and pass that line through. Do not invent an update.
       2. Call `getAccessibleAtlassianResources` once and keep the cloudId. Call `atlassianUserInfo` only if a note says "me" or "I" and you need the current user.
       3. Split the notes by person. Use only names that appear in the notes.
       4. For each person, write one or two lines on what they did, what they will do, and any blocker they named. Keep their facts. Do not add work they did not mention.
